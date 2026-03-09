@@ -1,0 +1,619 @@
+/* === Main Section === */
+.EW-explore-way {
+  padding-top: 6.25rem;
+  background-color: #EAEDE7;
+  opacity : 1;
+  transform: translateY(50px);
+  transition: all 1s ease-out;
+
+ 
+}
+
+.EW-explore-way.EW-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.EW-container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+
+.EW-content {
+  width: 100%;
+}
+
+/* .EW-header {
+    display: grid;
+    grid-template-columns: 1fr 2.5fr;
+    gap: 4.5rem;
+    margin-bottom: 3rem;
+    align-items: start;
+} */
+ .EW-header {
+      display: flex;
+  
+    gap: 5.5rem;
+    margin-bottom: 3rem;
+    align-items: start;
+}
+/* .EW-header-right {
+    display: flex;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    position: relative;
+} */
+ .EW-header-right {
+  display: flex;
+    
+    gap: 3rem;
+    position: relative;
+    justify-content: space-between;
+    align-items: center;
+ }
+
+
+.EW-title-section {
+  max-width: 500px;
+  margin-top: 3rem;
+}
+
+.EW-title {
+  font-size: 48px ;
+  font-weight: 400;
+  color: #333333;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  opacity : 1;
+  transform: translateX(-30px);
+  animation: EW-slideInLeft 1s ease-out 0.3s forwards;
+  text-shadow: 0px 4px 8px rgba(0, 0, 0, 0.102);
+
+}
+
+.EW-description {
+  font-size: 18px;
+  font-weight: 400;
+  color: #666666;
+  line-height: 1.6;
+  opacity : 1;
+  transform: translateX(-30px);
+  animation: EW-slideInLeft 1s ease-out 0.5s forwards;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+
+  font-family: "Poppins";
+}
+
+@keyframes EW-slideInLeft {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.EW-grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 3rem;
+}
+
+/* First row */
+.EW-title-section {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.EW-group-tours {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.EW-private-tours {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+/* Second row */
+.EW-image-section {
+  grid-column: 1 / span 2;
+  grid-row: 2;
+}
+
+.EW-tailor-tours {
+  grid-column: 3;
+  grid-row: 2;
+}
+.EW-visible .EW-group-tours {
+  animation: EW-fadeInUp 0.8s ease-out 0.6s forwards;
+}
+
+.EW-visible .EW-private-tours {
+  animation: EW-fadeInUp 0.8s ease-out 0.8s forwards;
+}
+
+.EW-visible .EW-tailor-tours {
+  animation: EW-fadeInUp 0.8s ease-out 1s forwards;
+}
+
+
+.EW-bottom-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 3rem;
+  align-items: stretch;
+}
+
+.EW-tour-card {
+  padding: 2rem;
+  height: 340px;
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity : 1;
+  transform: translateY(30px);
+  transition: transform 0.3s ease;
+}
+
+.EW-tour-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Background Colors */
+.EW-group-tours {
+  background: #D9A441;
+  color: #333333;
+}
+
+.EW-private-tours {
+  background: #6A8E63;
+  color: white;
+}
+
+.EW-tailor-tours {
+  background: #8CA6DB;
+  color: #333333;
+}
+
+
+
+@keyframes EW-fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.EW-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.EW-tour-icon {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+}
+
+.EW-number-icon {
+  width: 81px;
+  height: 62px;
+  object-fit: contain;
+}
+
+.EW-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  font-family: "Poppins";
+}
+
+.EW-card-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  line-height: 1.3;
+  font-style: italic;
+  font-family: 'Poppins';
+}
+
+.EW-card-description {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+  flex: 1;
+  font-style: italic;
+  width: 340px;
+}
+
+.EW-btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  align-self: flex-start;
+}
+
+.EW-btn-group {
+  background: transparent;
+  color: black;
+  border: 2px solid #006E3C;
+  font-family: "Poppins";
+}
+
+.EW-btn-group:hover {
+  background: #006E3C;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.EW-btn-private {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+    font-family: "Poppins";
+}
+
+.EW-btn-private:hover {
+  background: #006E3C;
+  color: white;
+  border: 2px solid #006E3C;
+  
+}
+
+.EW-btn-tailor {
+  background: transparent;
+  color: black;
+  border: 2px solid #006E3C;
+  font-family: "Poppins";
+}
+
+.EW-btn-tailor:hover {
+  background: #006E3C;
+  color: white;
+}
+
+/* Image Section */
+.EW-image-section {
+  opacity : 1;
+  transform: translateY(30px);
+}
+
+.EW-visible .EW-image-section {
+  animation: EW-fadeInUp 0.8s ease-out 1.2s forwards;
+}
+
+.EW-image-container {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  position: relative;
+}
+
+.EW-landscape-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.EW-image-container:hover .EW-landscape-image {
+  transform: scale(1.05);
+}
+.EW-bottom-space {
+  height: 100px; /* adjust as needed */
+  background-color: #F8F9F5; /* the color you want for the space */
+  width: 100%;
+}
+
+
+/* === Responsive === */
+/* -------- Tablet and Below (≤1024px) -------- */
+@media (min-width: 766px) and (max-width: 1024px) {
+  /* Header and grid layout */
+  .EW-header {
+    flex-direction: column;
+    gap: 2rem;
+  }
+   .EW-card-description {
+    width: 100%;
+
+  }
+  .EW-title-section {
+    max-width: 100%;
+  }
+  .EW-container {
+    padding: 0 2.1875rem;
+  }
+
+  .EW-header-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+
+  /* Section padding */
+  .EW-explore-way {
+    padding-top: 2rem;
+  }
+
+  /* Grid layout becomes column */
+  .EW-grid-layout {
+    display: flex;
+    flex-direction: column;
+
+    gap: 2rem;
+  }
+
+  /* Tour cards adjustments */
+  .EW-tour-card {
+    height: auto;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* Title and description */
+  .EW-title {
+    text-align: left;
+    font-size: 2.1875rem;
+    padding: 0;
+    max-width: 100%;
+  }
+
+  .EW-description {
+    text-align: left;
+    font-size: 1.0625rem;
+    width: 100%;
+    
+    margin: 0 auto 1.5rem auto;
+
+  }
+
+  /* Image section adjustments */
+  .EW-image-section {
+    width: 100%;
+    order: 2; /* move below title and description */
+  }
+
+  .EW-image-container {
+    width: 100%;
+    max-width: 100%;
+    min-height: 300px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .EW-landscape-image {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+    transition: transform 0.3s ease;
+  }
+
+  .EW-image-container:hover .EW-landscape-image {
+    transform: scale(1.05);
+  }
+
+  /* Bottom row adjustments */
+  .EW-bottom-row {
+    grid-template-columns: 1fr;
+  }
+
+  .EW-bottom-space {
+    height: 7rem;
+  }
+
+  /* Remove animations for simplicity */
+  .EW-visible .EW-group-tours,
+  .EW-visible .EW-private-tours,
+  .EW-visible .EW-tailor-tours {
+    animation: none;
+  }
+}
+
+/* -------- Mobile (≤768px) -------- */
+@media (max-width: 765px) {
+  .EW-header-right {
+    grid-template-columns: 1fr;
+  }
+  .EW-explore-way {
+    padding-top: 2.375rem;
+  }
+      .EW-bottom-space {
+        height: 4.375rem;
+      }
+ 
+
+  .EW-title {
+   
+    text-align: left;
+    font-size: 1.875rem;
+    padding: 0;
+  }
+  .EW-description {
+    text-align: left;
+    font-size: 1rem;
+  }
+.EW-container {
+  padding: 0 1.25rem;
+}
+  .EW-tour-card {
+    padding: 1.5rem;
+    width: 90%;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+
+
+  .EW-image-section {
+    order: 3;
+    width: 100%;
+  }
+  .EW-image-container{
+    height: 200px;
+  }
+  .EW-title-section {
+    max-width: 100%;
+  }
+  .EW-header {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .EW-header-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+
+  .EW-grid-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .EW-tour-card {
+    height: auto;
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .EW-title {
+    max-width: 100%;
+  }
+
+  .EW-description {
+    width: 100%;
+    margin: 0 auto 1.5rem auto;
+  }
+
+  .EW-image-container {
+    width: 100%;
+    max-width: 100%;
+    min-height: 300px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .EW-landscape-image {
+    width: 100%;
+    height: 50vh;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+    transition: transform 0.3s ease;
+  }
+
+  .EW-image-container:hover .EW-landscape-image {
+    transform: scale(1.05);
+  }
+
+  .EW-bottom-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Remove animations */
+  .EW-visible .EW-group-tours,
+  .EW-visible .EW-private-tours,
+  .EW-visible .EW-tailor-tours {
+    animation: none;
+  }
+  
+  
+}
+
+    
+
+/* -------- Small Mobile (≤480px) -------- */
+@media (max-width: 480px) {
+ 
+
+  .EW-tour-card {
+    padding: 1rem;
+    width: 100%;
+    max-width: 100%;
+  }
+
+ 
+
+  .EW-card-description {
+    
+    width: 22rem;
+  }
+
+  .EW-btn {
+   
+    padding: 0.6rem 1rem;
+  }
+
+  .EW-grid-layout {
+    gap: 1.5rem;
+  }
+   
+}
+
+/* -------- Extra Small Mobile (≤375px) -------- */
+@media (max-width: 375px) {
+  
+
+  
+
+  .EW-btn {
+    
+    padding: 0.5rem 0.9rem;
+  }
+  
+}
+
+/* -------- Ultra Small Mobile (≤320px) -------- */
+@media (max-width: 320px) {
+  
+
+  .EW-card-description {
+    font-size: 0.75rem;
+    width: 12rem;
+  }
+
+  .EW-btn {
+    padding: 0.4rem 0.8rem;
+  }
+}
+@media (min-width: 1920px) {
+  .EW-description {
+    
+    width: 29vw;
+  }
+  .EW-title-section {
+    max-width: 100%;
+  }
+  .EW-container {
+        padding: 0 3%;
+  }
+}
+/* @media (max-width: 1440px) {
+  .EW-description {
+    width: 35rem;
+  }
+} */
+

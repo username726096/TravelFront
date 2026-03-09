@@ -1,0 +1,280 @@
+/* Main container - now always visible */
+.DS-destinations {
+  padding: 0;
+  background-color: transparent;
+}
+
+/* Each section wrapper with its own background */
+.DS-section-page-wrapper {
+  padding: 6.25rem 0;
+  /* Background color is set inline via style prop */
+}
+
+.DS-container {
+  
+  margin: 0 auto;
+  padding: 2rem 3.125rem;
+}
+
+/* Destination items start hidden and animate in when visible */
+.DS-destination-item {
+  margin-bottom: 4rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.DS-destination-item.DS-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.DS-destination-item:last-child {
+  margin-bottom: 0;
+}
+
+.DS-content-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+/* Text Left Layout */
+.DS-layout-text-left .DS-content-wrapper {
+  flex-direction: row;
+}
+
+.DS-layout-text-left .DS-text-content {
+  flex: 1;
+  order: 1;
+
+}
+
+.DS-layout-text-left .DS-image-content {
+  flex: 1;
+  order: 2;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Text Right Layout */
+.DS-layout-text-right .DS-content-wrapper {
+  flex-direction: row;
+}
+
+.DS-layout-text-right .DS-text-content {
+  flex: 1;
+  order: 2;
+  margin-top: 10rem;
+}
+
+.DS-layout-text-right .DS-image-content {
+  flex: 1;
+  order: 1;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Full Width Layout */
+.DS-layout-full-width .DS-content-wrapper {
+  justify-content: flex-start;
+}
+
+.DS-full-width-content {
+  width: 100%;
+}
+
+.DS-destination-title {
+  font-size: 3rem;
+  font-weight: 400;
+  color: #333333;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  
+}
+
+.DS-destination-text {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: #666666;
+  margin: 0;
+  text-align: justify;
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+}
+
+.DS-image-content {
+  
+  overflow: hidden;
+  height: 37.5956rem;
+}
+
+.DS-destination-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive Design */
+@media (min-width: 766px) and (max-width: 1024px) {
+  .DS-container {
+    padding: 0 2.1875rem;
+  }
+
+  .DS-destination-title {
+    font-size: 2.5rem;
+  }
+
+  .DS-content-wrapper {
+    gap: 1.5rem;
+  }
+
+
+
+  .DS-section-page-wrapper {
+    padding: 4.6875rem 0;
+  }
+
+  
+
+  .DS-destination-item {
+    margin-bottom: 3rem;
+  }
+
+
+  .DS-layout-text-left .DS-text-content,
+  .DS-layout-text-left .DS-image-content,
+  .DS-layout-text-right .DS-text-content,
+  .DS-layout-text-right .DS-image-content {
+    order: unset;
+    justify-content: center;
+  }
+
+ 
+
+  .DS-destination-text {
+    font-size: 1.0625rem;
+    text-align: left;
+    
+  }
+  .DS-layout-text-right .DS-text-content {
+    margin-top: 2rem;
+  }
+
+  .DS-image-content {
+    aspect-ratio: 16 / 9;
+  }
+
+  .DS-destination-image {
+    margin: 0 7rem;
+  }
+}
+
+@media (max-width: 765px) {
+  .DS-section-page-wrapper {
+    padding: 4.375rem 0;
+  }
+
+  .DS-container {
+    padding: 0 1.25rem;
+  }
+
+  .DS-destination-item {
+    margin-bottom: 3rem;
+  }
+
+  .DS-content-wrapper {
+    flex-direction: column !important;
+    gap: 1.5rem;
+  }
+
+  .DS-layout-text-left .DS-text-content,
+  .DS-layout-text-left .DS-image-content,
+  .DS-layout-text-right .DS-text-content,
+  .DS-layout-text-right .DS-image-content {
+    order: unset;
+    justify-content: center;
+  }
+
+  .DS-destination-title {
+    font-size: 1.125rem;
+  }
+
+  .DS-destination-text {
+    font-size: 1rem;
+    text-align: left;
+    
+  }
+  .DS-layout-text-right .DS-text-content {
+    margin-top: 2rem;
+  }
+
+  .DS-image-content {
+    aspect-ratio: 16 / 9;
+  }
+
+  .DS-destination-image {
+    margin: 0 2rem;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+ 
+
+  .DS-destination-item {
+    margin-bottom: 2.5rem;
+  }
+
+ 
+
+ 
+
+  .DS-image-content {
+    aspect-ratio: 16 / 9;
+  }
+   .DS-destination-image {
+    margin: 0;
+  }
+}
+@media (min-width: 1366px) {
+  
+
+ 
+
+  .DS-destination-item {
+    margin-bottom: 6vh;
+  }
+
+  .DS-content-wrapper {
+    gap: 3vw;
+  }
+
+  .DS-layout-text-right .DS-text-content {
+    margin-top: 12vh;
+  }
+
+  .DS-destination-title {
+    font-size: 3rem;
+    margin-bottom: 2vh;
+  }
+
+  .DS-destination-text {
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+
+ 
+
+  .DS-destination-image {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.DS-text-content{
+  width: 50%;
+}
+.DS-image-content{
+  width: 50%;
+}

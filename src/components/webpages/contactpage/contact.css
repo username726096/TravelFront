@@ -1,0 +1,492 @@
+/* General Section Styling */
+.CP-section {
+  padding: 6.25rem 0;
+  background-color: #F8F9F5; /* Light off-white background */
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease-out;
+}
+
+.CP-section.CP-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.CP-container {
+  margin: 0 auto;
+  padding: 0 50px;
+}
+
+/* Main Header */
+.CP-main-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.CP-main-title {
+  font-size: 3rem;
+  font-weight: 400;
+  color: #333333;
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+
+.CP-main-description {
+  font-size: 1.125rem;
+  color: #666666;
+  line-height: 1.6;
+  margin: 0 auto;
+  font-weight: 400;
+  font-family: 'Poppins';
+  width: 65vw;
+}
+
+/* Contact Form Section */
+.CP-contact-form-section {
+      margin-bottom: 80px;
+    display: flex;
+    /* justify-content: center; */
+  
+}
+
+.CP-form-image-wrapper {
+  display: flex;
+  align-items: flex-start; /* Align items to the top */
+  /* Removed gap to allow precise negative margin overlap */
+  max-width: 1000px; /* Control overall width of the form+image block */
+  /* margin: 0 auto; Removed as parent handles centering */
+  position: relative; /* For z-index context */
+}
+
+.CP-form-container {
+  width: 600px; /* Fixed width for the form container */
+  flex-shrink: 0; /* Prevent shrinking */
+      background-color: #F8F9F5; /* Light gray background */
+  background-image: url("../../../assets/image/ContactPage/graybackground.png"); /* Form background image */
+  background-size: cover;
+  background-position: center;
+  padding: 40px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 1; /* Ensure form is above the image for overlap effect */
+      width: 944px;
+            height: 105vh;
+}
+
+.CP-form-title {
+      font-size: 2.25rem;
+    font-weight: 400;
+    color: #333333;
+    margin-bottom: 30px;
+    width: 20%;
+    margin-left: 7rem;
+    margin-top: 3rem;
+}
+
+.CP-contact-form {
+  display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 520px;
+    margin-left: 7rem;
+    
+}
+
+.CP-form-row {
+  display: flex;
+  gap: 20px;
+}
+
+.CP-input,
+.CP-textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ced4da;
+  font-size: .9375rem;
+  color: #B5BBC7;
+  background-color: #ffffff;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  font-family: 'Poppins';
+}
+.CP-icon-media{
+    width: 4rem;
+}
+
+.CP-input:focus,
+.CP-textarea:focus {
+  border-color: #006e3c;
+  box-shadow: 0 0 0 3px rgba(0, 110, 60, 0.25);
+  outline: none;
+}
+
+.CP-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.CP-submit-button {
+  background-color: #006e3c;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  align-self: flex-end; /* Align button to the left */
+}
+
+.CP-submit-button:hover {
+  background-color: #005a32;
+  transform: translateY(-2px);
+}
+
+.CP-mountain-image-container {
+    width: 615px;
+    flex-shrink: 0;
+   
+    margin: 5rem;
+    /* margin-bottom: -40px; */
+    overflow: hidden;
+    z-index: 2;
+    height: 861px;
+    right: 20%;
+    position: relative;
+}
+
+.CP-mountain-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* WhatsApp icon removed */
+
+/* Drop In Our Office Section */
+.CP-office-section {
+  background-color: #F8F9F5; /* White background for this section */
+  
+}
+
+
+.CP-office-content-wrapper {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  margin: 0 auto;
+}
+
+.CP-office-info {
+  flex: 1;
+  padding:  0;
+  max-width: 27vw;
+}
+
+.CP-office-title {
+  font-size: 2.25rem;
+  font-weight: 400;
+  color: #333333;
+  margin-bottom: 20px;
+}
+
+.CP-office-description {
+  font-size: 1.125rem;
+  color: #666666;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  font-family: 'Poppins';
+}
+
+.CP-contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 2.1875rem;
+}
+
+.CP-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.CP-detail-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.CP-detail-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.CP-detail-text {
+  font-size: 1.125rem;
+  color: #666666;
+  font-family: 'Poppins';
+}
+
+.CP-social-media {
+  display: flex;
+  gap: 15px;
+}
+
+.CP-social-icon {
+ width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* background-color: #e9ecef; */
+    /* transition: background-color 0.3s ease, transform 0.3s ease; */
+    background: transparent;
+}
+
+.CP-social-icon:hover {
+  
+  transform: translateY(-2px);
+}
+
+.CP-social-icon img {
+  object-fit: contain;
+  transition: filter 0.3s ease;
+  width: 100%;
+  height: 100%;
+  color: red;
+}
+
+
+
+.CP-map-container {
+  flex: 1;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  height: 350px; /* Fixed height for the map image */
+}
+
+.CP-map-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.CP-input-wrapper label {
+  margin-bottom: 1rem;
+  font-weight: 400;
+  color: #333;
+  font-family: 'Poppins';
+}
+
+
+/* Keep all your original desktop settings above this line */
+
+/* Tablet (landscape & portrait) */
+@media (max-width: 1024px) {
+  .CP-main-title {
+    font-size: 2.5rem;
+    text-align: left;
+  }
+
+  .CP-main-description {
+    font-size: 1.0625rem;
+     text-align: left;
+     width: auto;
+  }
+
+
+
+  .CP-form-container {
+    width: 100%;
+    height: auto;
+    padding: 30px;
+  }
+
+
+  .CP-form-image-wrapper {
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+    width: 100%;
+  }
+
+  .CP-mountain-image-container {
+    margin: 0 auto; /* center horizontally */
+    right: auto;    /* remove offset */
+    position: static; /* remove relative positioning offset */
+    width: 100%; /* responsive width */
+    
+    height: auto;
+    aspect-ratio: 16 / 10; /* maintain proportions */
+  }
+
+
+
+  .CP-office-content-wrapper {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .CP-office-info,
+  .CP-map-container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .CP-map-container {
+    height: 280px;
+  }
+  .CP-contact-form-section {
+    margin-left: 0;
+  }
+ 
+}
+
+/* Mobile (large phones) */
+@media (max-width: 768px) {
+ 
+.CP-section {
+  padding: 4.6875rem 0;
+}
+  .CP-main-title {
+    font-size: 2.5rem;
+    text-align: left;
+  }
+
+  .CP-main-description {
+    font-size: 1.0625rem;
+    text-align: left;
+    width: 100%;
+  }
+
+  .CP-form-title
+ {
+    font-size: 1.25rem;
+    width: 100%;
+    margin: 0 0 1rem 0;
+    text-align: left;
+  }
+    .CP-office-title{
+      font-size: 20px;
+    }
+
+  .CP-contact-form {
+    width: 100%;
+    margin: 0;
+    padding: 0 ;
+  }
+
+  .CP-form-row {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .CP-input,
+  .CP-textarea,
+  .CP-submit-button {
+    font-size: 0.95rem;
+    padding: 10px 12px;
+    margin-top: 0.2rem;
+  }
+
+  .CP-office-description{
+    font-size: 1rem;
+  }
+  .CP-detail-text {
+    font-size: .875rem;
+  }
+
+  .CP-social-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .CP-container {
+    padding:  0 2.1875rem ;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  
+
+
+  .CP-form-container {
+    padding: 20px;
+  }
+
+  .CP-contact-form {
+    gap: 15px;
+  }
+
+  .CP-mountain-image-container {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 12;
+  }
+
+  .CP-map-container {
+    height: 220px;
+  }
+}
+/* Desktop screens 1366px and above */
+@media (min-width: 1366px) {
+  /* Form container: scale with viewport */
+  .CP-form-container {
+    width: 55vw;        /* scale width with viewport */
+    height: 116vh;      /* scale height with viewport */
+    padding: 3rem;      /* use rem for proportional padding */
+  }
+
+  /* Form title: relative margin for spacing */
+  .CP-form-title {
+    margin-left: 5%;    /* relative to parent container */
+    margin-top: 3rem;
+    width: 20vw;   /* rem for vertical spacing */
+  }
+  .CP-contact-form {
+    margin-left: 5%;
+  }
+
+  /* Contact form section: spacing using % */
+
+
+  /* Mountain image container: scale proportionally */
+  .CP-mountain-image-container {
+    width: 45vw;        /* relative width */
+    height: 125vh;       /* relative height */
+    margin: 5%;         /* relative margin */
+    right: 15%;         /* relative position */
+  }
+
+  /* Map container: slightly taller */
+  .CP-map-container {
+    height: 52vh;
+  }
+
+  /* Office section wrapper: increase gap proportionally */
+  .CP-office-content-wrapper {
+    gap: 3rem;
+  }
+}
+@media (min-width: 1920px) {
+    .CP-form-container {
+        width: 55vw;
+        height: 75vh;
+        padding: 3rem;
+      }
+       .CP-mountain-image-container {
+    width: 45vw;        /* relative width */
+    height: 85vh;       /* relative height */
+    margin: 5%;         /* relative margin */
+    right: 15%;         /* relative position */
+  }
+      .CP-map-container {
+        height: 33vh;
+    }
+    }

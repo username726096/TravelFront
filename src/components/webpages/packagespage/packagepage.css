@@ -1,0 +1,585 @@
+.P1-packages {
+  padding: 6.25rem 0;
+  background-color: #F8F9F5;;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease-out;
+}
+.P1-packages.with-pagination {
+  padding-bottom: 10px; /* shrink to 10px gap above pagination */
+}
+
+.P1-packages.P1-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.P1-container {
+  max-width: 100%;
+  margin: 0 ;
+  padding: 0 3.125rem;
+}
+
+.P1-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.P1-title {
+  font-size: 48px;
+  font-weight: 400;
+  color: #333333;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: P1-fadeInUp 1s ease-out 0.3s forwards;
+  text-shadow: 0px 4px 8px rgba(0, 0, 0, 0.102);
+}
+
+.P1-description {
+  font-size: 18px;
+  color: #666666;
+  line-height: 1.6;
+  max-width: 700px; /* Adjusted max-width */
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: P1-fadeInUp 1s ease-out 0.5s forwards;
+  font-family: "Poppins";
+}
+
+@keyframes P1-fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Search Section */
+.P1-search-section {
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.P1-search-container {
+      position: relative;
+    max-width: 500px;
+    background-color: #FFFFFF;
+    width: 100%;
+    border: 1px solid #66666633;
+}
+
+.P1-search-input {
+  width: 100%;
+  padding: 12px 50px 12px 16px;
+  font-size: 1rem;
+  font-family: "Poppins";
+  outline: none;
+  transition: border-color 0.3s ease;
+  border: 1px solid #66666633
+}
+
+.P1-search-input:focus {
+  border-color: #006e3c;
+}
+
+.P1-search-button {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  color: #666;
+  transition: color 0.3s ease;
+}
+
+.P1-search-button:hover {
+  color: #006e3c;
+}
+
+/* Country Section */
+.P1-country-section {
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.P1-country-list {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.P1-country-text {
+
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #666666;
+}
+
+.P1-country-text:hover {
+  color: #006e3c;
+}
+
+.P1-country-text.P1-active {
+  color: #006e3c;
+  font-weight: 600;
+}
+
+.P1-country-dot {
+ color: #4a5568;
+    font-size: 1rem;
+    user-select: none;
+    margin-left: 1rem;
+    margin-right: 0rem;
+}
+
+
+
+/* Separator */
+.P1-separator {
+  height: 1px;
+  background: linear-gradient(to right, #d0d0d0 80%);
+  margin: 2rem auto;
+  max-width: 100%;
+}
+
+/* Filter Section */
+.P1-filter-section {
+  margin-bottom: 3rem;
+  display: flex;
+
+}
+
+.P1-filter-tabs {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.P1-filter-tab {
+  padding: 8px 25px;
+  background: transparent;
+  border: 1px solid #006E3C;
+  font-family: "Poppins";
+  font-size: 1rem; /* Adjusted font size */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #333333;
+  font-weight: 400;
+
+
+}
+
+.P1-filter-tab:hover {
+  border-color: #006e3c;
+  color: #006e3c;
+}
+
+.P1-filter-tab.P1-active {
+  background: #006e3c;
+  color: white;
+  border-color: #006e3c;
+}
+
+.P1-package-card {
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+
+  /* Add these */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.P1-package-card {
+  cursor: pointer; /* show pointer on hover */
+}
+
+.P1-visible .P1-package-card {
+  animation: P1-cardFadeIn 0.8s ease-out forwards;
+}
+
+@keyframes P1-cardFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.P1-packages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.P1-package-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.P1-card-image {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.P1-image-wrapper {
+  width: 100%;
+  height: 400px;
+  position: relative;
+}
+
+.P1-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.P1-package-card:hover .P1-card-image img {
+  transform: scale(1.08);
+}
+
+.P1-card-content {
+  padding: 1.5rem;
+  text-align: left;
+  background-color: #eaede7;
+  font-style: italic;
+  font-family: "Poppins";
+
+  /* Add these */
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.P1-card-content > *:last-child {
+  margin-bottom: 0;
+}
+
+
+.P1-card-title {
+  font-size: 14px;
+  font-weight: 400;
+  color: #333333;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+  font-family: 'Poppins';
+}
+
+.P1-card-location {
+  font-size: 0.9rem;
+  color: #333333;
+  margin-bottom: 14px;
+  line-height: 1.4;
+  font-weight: 400;
+  font-family: 'Poppins';
+}
+
+.P1-card-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.P1-card-price {
+  font-size: 14px;
+  font-weight: 600;
+  color: #006E3C;
+}
+
+.P1-card-duration {
+  font-size: 14px;
+  color: #333333;
+  font-weight: 400;
+}
+.P1-mobile-carousel {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.P1-absolute-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+/* Pagination container fixed bottom-right */
+.P1-pagination {
+  padding-top: 3.125rem;
+  padding-bottom: 6.25rem; /* desktop bottom spacing */
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  align-items: center;
+  background-color: #F8F9F5;
+}
+
+
+/* Pagination buttons */
+.P1-pagination-button {
+    border: none;
+    /* background-color: #e2e8f0; */
+    color: #1a202c;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    user-select: none;
+    background: transparent;
+}
+
+.P1-pagination-button:hover:not(:disabled) {
+  background-color: #006E3C; /* blue on hover */
+  color: white;
+}
+
+.P1-pagination-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.P1-pagination-active {
+  background-color: green; /* darker blue */
+  color: white;
+  pointer-events: none;
+}
+/* Make card content also hover like the image */
+.P1-package-card:hover .P1-card-content {
+ 
+ 
+  font-style: normal; /* Change from italic to normal on hover */
+}
+
+
+
+/* ========== Responsive ========== */
+@media (min-width: 1400px) {
+  .P1-packages-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Tablet: 769px to 1024px */
+@media (min-width: 766px) and (max-width: 1024px) {
+  .P1-packages-grid {
+    display: grid !important; /* Ensure grid displays */
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+    .P1-packages {
+    padding-bottom: 75px; /* when no pagination */
+  }
+
+  .P1-packages.with-pagination {
+    padding-bottom: 10px; /* keep 10px above pagination */
+  }
+
+  .P1-pagination {
+    padding-bottom: 75px; /* tablet/mobile spacing */
+  }
+  .P1-container {
+    max-width: 100%;
+    margin: 0;
+    padding: 0 2.1875rem;
+  }
+  .P1-packages {
+    padding: 4.6875rem 0;
+  }
+  .P1-filter-tab {
+    font-size: 1.0625rem;
+  }
+   .P1-title {
+    font-size: 2.5rem;
+    text-align: left;
+  }
+
+  .P1-package-card {
+    opacity: 1 !important; /* Ensure visible */
+    transform: translateY(0) scale(1) !important;
+  }
+
+  .P1-image-wrapper {
+    height: 240px; /* Adjust for tablet */
+  }
+
+  .P1-card-content {
+    padding: 1rem;
+  }
+
+  .P1-title {
+    font-size: 2rem;
+  }
+
+  .P1-description {
+    font-size: 1.0625rem;
+    text-align: left;
+    max-width: 100%;
+  }
+  .P1-pagination {
+    bottom: 1%;
+  }
+}
+
+
+@media (max-width: 765px) {
+  
+   .P1-container {
+    max-width: 100%;
+    padding: 0 1.25rem;
+  }
+  .P1-title {
+    font-size: 1.875rem;
+  }
+  .P1-packages-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+    .P1-visible .P1-package-card {
+    animation: none;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  
+  .P1-image-wrapper {
+    height: 180px;
+  }
+  .P1-card-content {
+    padding: 1rem;
+  }
+  .P1-country-tabs,
+  .P1-filter-tabs {
+    gap: 0.5rem;
+  }
+  .P1-country-tab,
+  .P1-filter-tab {
+    padding: 6px 12px;
+  }
+  .P1-packages {
+    padding: 4.6875rem 0;
+  }
+  .P1-header {
+    font-size: 1.875rem;
+    text-align: left;
+  }
+  .P1-description {
+    font-size: 1rem;
+    max-width: 100%;
+  }
+   .P1-pagination {
+        bottom: 1%;
+      }
+    
+
+
+}
+
+@media (max-width: 480px) {
+  
+  .P1-packages-grid {
+    display: none;
+  }
+  .P1-mobile-carousel {
+    position: relative;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: hidden;
+  
+  }
+  .P1-mobile-card {
+    width: 100%;
+    max-width: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    padding: 0;
+    will-change: transform, opacity;
+  }
+  .P1-card-image {
+    height: 260px;
+  }
+  .P1-card-content {
+    padding: 1rem;
+  }
+  .P1-image-wrapper {
+    height: 260px;
+  }
+ 
+  
+  .P1-search-input {
+    
+    padding: 10px 45px 10px 14px;
+  }
+ 
+  .P1-country-tab,
+  .P1-filter-tab {
+    
+    padding: 5px 10px;
+  }
+}
+@media (max-width: 1024px) {
+
+    .P1-visible .P1-package-card {
+  animation:none;
+    }
+  }
+
+
+/* Align filter tabs with package cards for desktop */
+@media (min-width: 1366px) and (max-width: 1366.98px) {
+  .P1-filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start; /* align tabs with start of cards */
+    width: 100%; /* full width of container */
+    /* center horizontally and add bottom spacing */
+     gap: 0.4rem;
+     
+  }
+  .P1-description {
+    max-width: 100%;
+  }
+}
+  @media (min-width: 1920px) {
+  .P1-filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start; /* align tabs with start of cards */
+    width: 100%; /* full width of container */
+    /* center horizontally and add bottom spacing */
+     gap: 4.2rem;
+  }
+  .P1-description {
+    max-width: 100%;
+  }
+}
+  @media (min-width: 2560px) {
+    .P1-filter-tabs {
+       gap: 8.2rem;
+  }
+  .P1-description {
+    max-width: 100%;
+  }
+  }

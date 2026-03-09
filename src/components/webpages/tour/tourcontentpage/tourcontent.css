@@ -1,0 +1,208 @@
+.TCC-section {
+  padding: 6.25rem 0;
+  background-color: #eaede7; /* Light blue-gray background */
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease-out;
+}
+
+.TCC-section.TCC-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.TCC-container {
+
+  margin: 0 auto;
+  padding: 0 3.125rem; /* Horizontal padding */
+}
+
+.TCC-content-block {
+  display: flex;
+  align-items: flex-start; /* Align items to the top */
+  gap: 40px; /* Space between text and image */
+  margin-bottom: 60px; /* Space between blocks */
+}
+
+.TCC-content-block:last-child {
+  margin-bottom: 0; /* No margin after the last block */
+}
+
+.TCC-text-content {
+  flex: 1; /* Allows text to take available space */
+}
+
+.TCC-paragraph {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #666666;
+  margin: 0;
+  text-align: justify; 
+  font-family: 'Poppins';
+  font-weight: 400;
+  padding: 20% 0;
+}
+.TCC-paragraph-1{
+   font-size: 18px;
+  line-height: 1.7;
+  color: #666666;
+  margin: 0;
+  text-align: justify;
+  padding-top: 13rem;
+  font-family: 'Poppins';
+}
+.TCC-paragraph-2 {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #666666;
+  margin: 0;
+  text-align: justify; 
+  font-family: 'Poppins';
+  font-weight: 400;
+  
+}
+
+
+.TCC-image-container {
+  flex: 1;
+    /* aspect-ratio: 4 / 3; */
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    height: 601.530029296875px;
+    width: 595px;
+}
+
+.TCC-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Cover the container, cropping if necessary */
+  display: block;
+  transition: transform 0.6s ease-in-out; 
+}
+.TCC-image-container:hover .TCC-image {
+   transform: scale(1.05);
+} /* Slight zoom on hover */
+
+
+
+/* Specific layout adjustments */
+.TCC-text-left-image-right {
+  flex-direction: row; /* Text first, then image */
+}
+
+
+
+.TCC-full-width-text {
+  justify-content: center; /* Center the full-width text block */
+}
+
+.TCC-full-width-text .TCC-text-content {
+  flex: none; /* Remove flex-grow for full-width text */
+  width: 100%; /* Ensure it takes full width */
+}
+
+/* Responsive Design */
+@media (min-width: 766px) and (max-width: 1024px) {
+  .TCC-section {
+    padding: 4.6875rem 0;
+  }
+
+  .TCC-container {
+    padding: 0 2.1875rem;
+  }
+
+  .TCC-content-block {
+    flex-direction: column !important; /* Stack text and image vertically */
+    align-items: center; /* Center items when stacked */
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .TCC-image-container {
+    width: 100%; /* Image takes full width when stacked */
+    aspect-ratio: 16 / 9; /* Adjust aspect ratio for mobile if desired */
+  }
+
+  .TCC-paragraph {
+    font-size: 1.0625rem;
+   text-align: left;
+  }
+  .TCC-paragraph-1 {
+    padding-top: 0;
+    font-size: 1.0625rem;
+    text-align: left;
+  }
+}
+
+@media (max-width: 765px) {
+  .TCC-section {
+    padding: 4.375rem 0;
+  }
+
+  .TCC-container {
+    padding: 0 1.25rem;
+  }
+
+  .TCC-content-block {
+    flex-direction: column !important; /* Stack text and image vertically */
+    align-items: center; /* Center items when stacked */
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .TCC-image-container {
+    width: 100%; /* Image takes full width when stacked */
+    aspect-ratio: 16 / 9; /* Adjust aspect ratio for mobile if desired */
+  }
+
+  .TCC-paragraph {
+    font-size: 1rem;
+   text-align: left;
+  }
+  .TCC-paragraph-1 {
+    padding-top: 0;
+    font-size: 1rem;
+    text-align: left;
+  }
+
+}
+
+@media (max-width: 480px) {
+ 
+
+ 
+
+  .TCC-content-block {
+    margin-bottom: 30px;
+  }
+
+
+
+  .TCC-image-container {
+    aspect-ratio: 3 / 2; /* Slightly taller aspect ratio for very small screens */
+  }
+}
+@media (min-width: 1366px) {
+ 
+
+  
+
+  .TCC-content-block {
+    gap: 3vw; /* space between text and image scales */
+    margin-bottom: 8vh; /* proportional block spacing */
+  }
+
+  .TCC-paragraph-1 {
+    padding-top: 25vh; /* proportional to viewport height */
+  }
+
+  .TCC-image-container {
+    width: 45%; /* scales with container */
+    height: 55vh; /* height scales with viewport */
+  }
+
+  .TCC-image {
+    object-fit: cover;
+  }
+}
+

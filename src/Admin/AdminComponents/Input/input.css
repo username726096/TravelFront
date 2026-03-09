@@ -1,0 +1,81 @@
+.input {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.05rem;
+  position: relative;
+  z-index: 0;
+  width: 100%;
+}
+.input-container {
+  width: 100%;
+  position: relative;
+}
+.input-label {
+  font-size: 1.125rem;
+  color: rgba(0, 0, 0, 0.6);
+  line-height: 1.6875rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  padding-bottom: 0.07rem;
+}
+.input-input {
+  font-size: 1rem;
+  font-weight: 400;
+  width: 100%;
+  padding: 0.8rem 0.5rem;
+  border: 1px solid #b5bbc7;
+  outline: none;
+}
+.input-input::-moz-placeholder {
+  font-family: "Poppins", sans-serif;
+  text-transform: normal;
+  color: #b5bbc7;
+  font-weight: 400;
+  font-size: 1rem;
+}
+.input-input::placeholder {
+  font-family: "Poppins", sans-serif;
+  text-transform: normal;
+  color: #b5bbc7;
+  font-weight: 400;
+  font-size: 1rem;
+}
+@media screen and (max-width: 780px) {
+  .input-input {
+    font-size: 0.9rem;
+    width: calc(100% - 1rem);
+    padding: 0.4rem 0.25rem;
+    border-radius: 0.15rem;
+  }
+}
+.input-input:focus {
+  border: 1px solid rgba(124, 116, 116, 0.537254902);
+}
+.input-input--eye {
+  font-size: 1rem;
+  position: absolute;
+  right: 1.25rem;
+  bottom: 0.6rem;
+}
+.input-color {
+  width: 6rem;
+  border: 1px;
+  padding: 0rem;
+  height: 1.5rem;
+  border-radius: 0.5rem !important;
+  overflow: hidden;
+}
+.input-error {
+  outline: 1px solid #ed1820;
+}
+.input-error--text {
+  color: #ed1820;
+  font-size: 1rem;
+  text-transform: capitalize;
+}
+@media screen and (max-width: 780px) {
+  .input-error--text {
+    font-size: 0.9rem;
+  }
+}/*# sourceMappingURL=input.css.map */

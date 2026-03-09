@@ -1,0 +1,31 @@
+.featureImage-hit-box {
+  width: max-content;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  row-gap: 0.5rem;
+  align-items: start;
+
+  cursor: pointer;
+  &--label {
+    color: rgb(65, 66, 65);
+    font-size: 1rem;
+    text-transform: capitalize;
+    background-color: rgb(12, 96, 130);
+    color: #fff;
+    padding: 1% 2rem 1% 2rem;
+    cursor: pointer;
+  }
+  &--suggested-resolution {
+    color: rgb(65, 66, 65);
+    font-size: 0.8rem;
+    text-transform: capitalize;
+    background-color: orangered;
+    padding: 1% 2rem 1% 2rem;
+    color: #fff;
+  }
+}
+.Featuring--display{
+width: 300px;
+}

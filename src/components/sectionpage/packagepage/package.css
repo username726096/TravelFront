@@ -1,0 +1,349 @@
+.P-packages {
+  padding: 6.25rem 0;
+  background-color: #F8F9F5;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease-out;
+}
+
+.P-packages.P-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.P-container {
+  max-width: calc(100vw - 80px);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.P-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.P-title {
+      font-size: 48px;
+    font-weight: 400;
+    color: #333333;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: P-fadeInUp 1s ease-out 0.3s forwards;
+  text-shadow: 0px 4px 8px rgba(0, 0, 0, 0.102);
+}
+
+.P-description {
+  font-size: 18px;
+  color: #666666;
+  line-height: 1.6;
+  max-width: 100%;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: P-fadeInUp 1s ease-out 0.5s forwards;
+  font-family: "Poppins";
+  font-weight: 400;
+}
+
+@keyframes P-fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.P-packages-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.P-package-card {
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+}
+
+/* Card stagger animation */
+.P-visible .P-card-0 { animation: P-cardFadeIn 0.8s ease-out 0.4s forwards; }
+.P-visible .P-card-1 { animation: P-cardFadeIn 0.8s ease-out 0.5s forwards; }
+.P-visible .P-card-2 { animation: P-cardFadeIn 0.8s ease-out 0.6s forwards; }
+.P-visible .P-card-3 { animation: P-cardFadeIn 0.8s ease-out 0.7s forwards; }
+.P-visible .P-card-4 { animation: P-cardFadeIn 0.8s ease-out 0.8s forwards; }
+.P-visible .P-card-5 { animation: P-cardFadeIn 0.8s ease-out 0.9s forwards; }
+.P-visible .P-card-6 { animation: P-cardFadeIn 0.8s ease-out 1s forwards; }
+.P-visible .P-card-7 { animation: P-cardFadeIn 0.8s ease-out 1.1s forwards; }
+
+@keyframes P-cardFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.P-package-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.P-card-image {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.P-image-wrapper {
+  width: 100%;
+  height: 322px;
+  position: relative;
+}
+
+.P-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.P-package-card:hover .P-card-image img {
+  transform: scale(1.08);
+}
+
+.P-card-content {
+  padding: 1.5rem;
+  text-align: left;
+  background-color: #eaede7;
+  font-style: italic;
+  font-family: "Poppins";
+   transition: font-style 0.3s ease;
+   height: 100%;
+}
+
+.P-card-title {
+  font-size: 14px;
+    font-weight: 400;
+  color: #333333;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.P-card-location {
+  font-size: 14px;
+    font-weight: 400;
+  color: #333333;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.P-card-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.P-card-price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #006E3C;
+}
+
+.P-card-duration {
+  font-size: 0.9rem;
+  color: #333333;
+  font-weight: 500;
+}
+
+.P-button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: P-fadeInUp 1s ease-out 1.2s forwards;
+}
+
+.P-discover-btn {
+  background: transparent;
+  color: #58595A;
+  border: 2px solid #006E3C;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: G-fadeInUp 1s ease-out 0.9s forwards;
+  box-shadow: 0px 4px 4px 0px #00000026;
+  font-family: "Poppins";
+}
+
+.P-discover-btn:hover {
+  background: #006E3C;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.P-discover-btn:active {
+  transform: translateY(0);
+}
+.P-package-card:hover .P-card-content {
+  font-style: normal;
+}
+
+/* ========== Responsive ========== */
+
+@media (max-width: 1200px) {
+  .P-packages-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .P-image-wrapper {
+    height: 220px;
+  }
+  .P-header {
+    margin-bottom: 3rem;
+  }
+}
+@media (min-width: 766px) and (max-width: 1024px) {
+  .P-container {
+    max-width: 100%;
+    padding: 0 2.1875rem ;
+  }
+  .P-packages {
+    padding: 4.6875rem 0;
+  }
+  .P-title {
+    font-size: 2.5rem;
+  }
+  .P-description {
+    font-size: 1.0625rem;
+  }
+  .P-header {
+    text-align: left;
+  }
+
+  .P-packages-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  
+
+  .P-image-wrapper {
+    height: 18.75rem;
+  }
+
+  .P-card-content {
+    padding: 1rem;
+  }
+
+
+}
+
+@media (max-width: 765px) {
+  .P-container {
+    max-width: calc(100vw - 40px);
+    padding: 0;
+  }
+  .P-packages {
+    padding: 4.375rem 0;
+  }
+  .P-title {
+    font-size: 1.875rem;
+  }
+  .P-description {
+    font-size: 1rem;
+  }
+  .P-header {
+    text-align: left;
+  }
+
+  .P-packages-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  
+
+  .P-image-wrapper {
+    height: 180px;
+  }
+
+  .P-card-content {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .P-packages-grid {
+    display: none;
+  }
+  
+
+  .P-mobile-carousel {
+    position: relative;
+    height: 100%;
+    min-height: 380px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: hidden;
+    margin-bottom: 3rem;
+  }
+
+  .P-mobile-card {
+    width: 100%;
+    max-width: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    padding: 0;
+  }
+
+  .P-card-image {
+    height: 260px;
+  }
+
+  .P-card-content {
+    padding: 1rem;
+  }
+
+  .P-image-wrapper {
+    height: 260px;
+  }
+
+  .P-card-title {
+    font-size: 1rem;
+  }
+
+  .P-card-location,
+  .P-card-duration {
+    font-size: 0.85rem;
+  }
+
+  .P-card-price {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 1920px) {
+  .OS-description {
+    width: 30rem;
+  }
+}
+.P-admin-controls img{
+width: 25px;
+height: 25px;
+}
+.P-admin-controls{
+  display: flex;
+}

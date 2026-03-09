@@ -1,0 +1,357 @@
+.BQ-best-quality {
+  padding: 6.25rem 0;
+  background: url("../../../assets/image/bestqualitySection/background.png") center / cover no-repeat;
+  background-attachment: fixed;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  position: relative;
+  opacity: 1;
+  transform: translateY(50px);
+  transition: all 1s ease-out;
+}
+
+.BQ-best-quality.BQ-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.BQ-container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.BQ-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin-bottom: 4rem;
+  align-items: start;
+}
+
+.BQ-title {
+  font-size: 48px;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 1.2;
+  margin: 0;
+  opacity: 1;
+  transform: translateX(-30px);
+  animation: BQ-slideInLeft 1s ease-out 0.3s forwards;
+  width: 525px;
+  text-shadow: 0px 4px 8px rgba(0, 0, 0, 0.102);
+}
+
+.BQ-description {
+  font-size: 18px;
+  color: #ffffff;
+  line-height: 1.6;
+  margin: 0;
+  opacity: 1;
+  transform: translateX(30px);
+  animation: BQ-slideInRight 1s ease-out 0.5s forwards;
+  font-weight: 400;
+  font-family: "Poppins";
+}
+
+@keyframes BQ-slideInLeft {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes BQ-slideInRight {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Fixed height container to prevent image/video movement */
+.BQ-features-container {
+  min-height: 400px; /* Reserve space for expanded content */
+  margin-bottom: 4rem;
+}
+
+.BQ-features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  height: 100%;
+}
+
+.BQ-features-left,
+.BQ-features-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.BQ-feature-item {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+  padding: 1.5rem 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 1;
+  transform: translateY(30px);
+}
+
+.BQ-feature-item:hover {
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+
+.BQ-visible .BQ-feature-item:nth-child(1) {
+  animation: BQ-fadeInUp 0.8s ease-out 0.6s forwards;
+}
+
+.BQ-visible .BQ-feature-item:nth-child(2) {
+  animation: BQ-fadeInUp 0.8s ease-out 0.8s forwards;
+}
+
+.BQ-visible .BQ-feature-item:nth-child(3) {
+  animation: BQ-fadeInUp 0.8s ease-out 1s forwards;
+}
+
+.BQ-visible .BQ-features-right .BQ-feature-item:nth-child(1) {
+  animation: BQ-fadeInUp 0.8s ease-out 1.2s forwards;
+}
+
+.BQ-visible .BQ-features-right .BQ-feature-item:nth-child(2) {
+  animation: BQ-fadeInUp 0.8s ease-out 1.4s forwards;
+}
+
+.BQ-visible .BQ-features-right .BQ-feature-item:nth-child(3) {
+  animation: BQ-fadeInUp 0.8s ease-out 1.6s forwards;
+}
+
+@keyframes BQ-fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.BQ-feature-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0 25px;
+}
+
+.BQ-feature-title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.BQ-feature-icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.BQ-feature-icon img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.BQ-feature-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  font-family: "Poppins";
+}
+
+.BQ-arrow {
+  color: #ffffff;
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.BQ-menuarrow {
+  width: 20px;
+  height: 20px;
+}
+
+.BQ-arrow-up {
+  transform: rotate(180deg);
+}
+
+.BQ-arrow-down {
+  transform: rotate(0deg);
+}
+
+.BQ-feature-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.BQ-feature-content.BQ-show {
+  grid-template-rows: 1fr;
+}
+
+.BQ-feature-description {
+  min-height: 0;
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+  opacity: 0.9;
+  font-style: italic;
+  font-weight: 400;
+  padding: 1rem 0 0 46px;
+  padding-right: 50px;
+  font-family: "Poppins";
+}
+
+.BQ-video-section {
+  opacity: 1;
+  transform: translateY(30px);
+}
+
+.BQ-visible .BQ-video-section {
+  animation: BQ-fadeInUp 0.8s ease-out 1.8s forwards;
+}
+
+.BQ-video-container {
+  width: 100%;
+  height: 600px; /* fixed height for video performance */
+  overflow: hidden;
+  position: relative;
+}
+
+.BQ-forest-image,
+.BQ-forest-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.BQ-video-container:hover .BQ-forest-image,
+.BQ-video-container:hover .BQ-forest-video {
+  transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (min-width: 766px) and (max-width: 1024px) {
+  .BQ-header {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .BQ-features-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .BQ-features-container {
+    min-height: 750px;
+  }
+
+  .BQ-title {
+      width: auto;
+      font-size: 2.1875rem;
+  }
+  .BQ-description {
+    font-size: 17px;
+  }
+  .BQ-feature-title {
+    font-size: 1.125rem;
+  }
+  .BQ-feature-description {
+    font-size: 1.0625rem;
+  }
+  .BQ-container {
+    padding: 0 2.1875rem ;
+  }
+  .BQ-best-quality {
+    padding: 4.6875rem 0;
+  }
+}
+
+@media (max-width: 765px) {
+  .BQ-container {
+    padding: 0 1rem;
+  }
+      .BQ-title {
+        font-size: 1.875rem;
+        text-align: left;
+      }
+.BQ-description {
+  font-size: 1rem;
+  text-align: left;
+}
+.BQ-feature-title-wrapper {
+  align-items: flex-start;
+}
+    .BQ-best-quality {
+      padding: 4.375rem 0;
+    }
+  
+
+  .BQ-feature-item {
+    padding: 1rem 0;
+  }
+
+  .BQ-features-container {
+    min-height: 700px;
+  }
+
+  .BQ-feature-description {
+    padding-left: 21px;
+    padding-right: 20px;
+  }
+
+  .BQ-video-container {
+    height: 300px;
+  }
+  .BQ-arrow {
+    margin-bottom: 2rem;
+  }
+
+
+   .BQ-header {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .BQ-features-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  
+
+  .BQ-feature-title {
+    font-size: 1.125rem;
+  }
+ 
+ 
+}
+
+@media (max-width: 480px) {
+
+ 
+
+  .BQ-features-container {
+    min-height: 650px;
+  }
+
+  .BQ-video-container {
+    height: 200px;
+  }
+}

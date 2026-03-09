@@ -1,0 +1,574 @@
+.WWP-WonderWorlds {
+  padding: 6.25rem 0;
+  background-color: #F8F9F5;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease-out;
+}
+.WWP-WonderWorlds.with-pagination {
+  padding-bottom: 10px; /* only small gap above pagination */
+}
+
+.WWP-WonderWorlds.WWP-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.WWP-container {
+  max-width: calc(100vw - 80px);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.WWP-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.WWP-title {
+  font-size: 3rem;
+  font-weight: 400;
+  color: #333333;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: WWP-fadeInUp 1s ease-out 0.3s forwards;
+  text-shadow: 0px 4px 8px rgba(0, 0, 0, 0.102);
+}
+
+.WWP-description {
+  font-size: 1.125rem;
+  color: #666666;
+  line-height: 1.6;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: WWP-fadeInUp 1s ease-out 0.5s forwards;
+  font-weight: 400;
+  font-family: "Poppins";
+  width: 65vw;
+}
+
+@keyframes WWP-fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Search Section */
+.WWP-search-section {
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.WWP-search-container {
+  position: relative;
+  max-width: 500px;
+  width: 100%;
+}
+.WWP-visible .WWP-package-card {
+  animation: WWP-cardFadeIn 0.8s ease-out forwards;
+}
+
+.WWP-search-input {
+  width: 100%;
+  padding: 12px 50px 12px 16px;
+  font-size: 1rem;
+  font-family: "Poppins";
+  outline: none;
+  transition: border-color 0.3s ease;
+  border: 1px solid #66666633;
+  background-color: #FFFFFF;
+}
+
+.WWP-search-input:focus {
+  border-color: #006e3c;
+}
+
+.WWP-search-button {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  color: #666;
+  transition: color 0.3s ease;
+}
+
+.WWP-search-button:hover {
+  color: #006e3c;
+}
+
+/* Separator */
+.WWP-separator {
+  height: 1px;
+  background: linear-gradient(to right, #d0d0d0 80%);
+  margin: 2rem auto;
+  max-width: 100%;
+}
+
+/* Filter Section */
+.WWP-filter-section {
+  margin-bottom: 3rem;
+  display: flex;
+  justify-content: center;
+}
+
+.WWP-filter-tabs {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.WWP-filter-tab {
+  padding: 8px 25px;
+  background: transparent;
+  border: 1px solid #d1d5db;
+  font-family: "Poppins";
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #4a5568;
+}
+
+.WWP-filter-tab:hover {
+  border-color: #006e3c;
+  color: #006e3c;
+}
+
+.WWP-filter-tab.WWP-active {
+  background: #006e3c;
+  color: white;
+  border-color: #006e3c;
+}
+
+.WWP-package-card {
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+
+
+@keyframes WWP-cardFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.WWP-WonderWorlds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  
+ 
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.WWP-package-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.WWP-card-image {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.WWP-image-wrapper {
+  width: 100%;
+  height: 322px;
+  position: relative;
+}
+
+.WWP-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.WWP-package-card:hover .WWP-card-image img {
+  transform: scale(1.08);
+}
+.WWP-package-card:hover .WWP-card-content {
+  font-style: normal;
+   transition: font-style 0.3s ease;
+}
+
+.WWP-card-content {
+  padding: 1.5rem 0.8rem;
+  text-align: left;
+  background-color: #EAEDE7;
+  font-family: "Poppins";
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  font-style: italic;
+}
+
+.WWP-card-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+
+.WWP-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.WWP-meta-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.WWP-meta-text {
+  font-size: 0.875rem;
+  color: #666666;
+  font-weight: 400;
+}
+
+.WWP-card-title {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: #58595A;
+  margin: 0;
+  line-height: 1.4;
+  flex-grow: 1;
+  width: 20vw;
+}
+
+.WWP-mobile-carousel {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.WWP-absolute-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+/* Pagination container fixed bottom-right */
+.WWP-pagination {
+  padding-top: 3.125rem;
+  padding-bottom: 6.25rem; /* bottom spacing for desktop */
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  align-items: center;
+}
+
+
+/* Pagination buttons */
+.WWP-pagination-button {
+  border: none;
+  color: #1a202c;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  user-select: none;
+  background: transparent;
+}
+
+.WWP-pagination-button:hover:not(:disabled) {
+  background-color: #006E3C;
+  color: white;
+}
+
+.WWP-pagination-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.WWP-pagination-active {
+  background-color: #006E3C;
+  color: white;
+  pointer-events: none;
+}
+
+/* Clickable card styles */
+.WWP-clickable {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.WWP-clickable:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.WWP-clickable:hover .WWP-card-image img {
+  transform: scale(1.05);
+}
+
+.WWP-clickable:active {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Responsive Design */
+@media (min-width: 1400px) {
+  .WWP-WonderWorlds-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 1200px) {
+  .WWP-WonderWorlds-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+  .WWP-image-wrapper {
+    height: 220px;
+  }
+  .WWP-visible .WWP-package-card {
+  animation: none;
+}
+}
+@media (min-width: 766px) and (max-width: 1024px) {
+.WWP-container {
+    max-width: 100%;
+    padding: 0 2.1875rem ;
+  }
+   .WWP-WonderWorlds {
+    padding-bottom: 75px; /* when no pagination */
+  }
+
+  .WWP-WonderWorlds.with-pagination {
+    padding-bottom: 10px; /* keep gap above pagination */
+  }
+
+  .WWP-pagination {
+    padding-bottom: 75px; /* tablet/mobile spacing */
+  }
+      .WWP-card-title {
+        width: 100%;
+      }
+      .WWP-pagination {
+        bottom: 4%;
+      }
+  .WWP-description {
+    font-size: 1.0625rem;
+    text-align: left;
+    width: 100%;
+  }
+  .WWP-WonderWorlds-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .WWP-title {
+    font-size: 2.5rem;
+    text-align: left;
+  }
+  .WWP-image-wrapper {
+    height: 180px;
+  }
+  .WWP-card-content {
+    padding: 1rem;
+  }
+  .WWP-filter-tabs {
+    gap: 0.5rem;
+  }
+  .WWP-filter-tab {
+    font-size: 1rem;
+    padding: 6px 12px;
+  }
+  .WWP-WonderWorlds {
+         padding: 4.6875rem 0;
+  }
+    .WWP-visible .WWP-package-card {
+    animation: WWP-cardFadeIn 0.8s ease-out forwards;
+  }
+
+}
+
+@media (max-width: 765px) {
+  .WWP-container {
+    max-width: calc(100vw - 40px);
+    padding: 0 ;
+  }
+      .WWP-card-title {
+        width: 100%;
+      }
+  .WWP-description {
+    font-size: 1.125rem;
+    text-align: left;
+    width: 100%;
+  }
+  .WWP-WonderWorlds-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .WWP-title {
+    font-size: 2.1875rem;
+    text-align: left;
+  }
+  .WWP-image-wrapper {
+    height: 180px;
+  }
+  .WWP-card-content {
+    padding: 1rem;
+  }
+  .WWP-filter-tabs {
+    gap: 0.5rem;
+  }
+  .WWP-filter-tab {
+    font-size: 1rem;
+    padding: 6px 12px;
+  }
+  .WWP-WonderWorlds {
+         padding: 4.375rem 0;
+  }
+    .WWP-visible .WWP-package-card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    animation: none;
+  }
+ 
+}
+
+@media (max-width: 480px) {
+  .WWP-WonderWorlds-grid {
+    display: none;
+  }
+  .WWP-mobile-carousel {
+    position: relative;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: hidden;
+    margin-bottom: 3rem;
+  }
+  .WWP-mobile-card {
+    width: 100%;
+    max-width: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    padding: 0;
+    will-change: transform, opacity;
+  }
+  .WWP-card-image {
+    height: 260px;
+  }
+  .WWP-card-content {
+    padding: 1rem;
+  }
+  .WWP-image-wrapper {
+    height: 260px;
+  }
+
+  .WWP-meta-text {
+    font-size: 0.8rem;
+  }
+  .WWP-search-input {
+    font-size: 0.9rem;
+    padding: 10px 45px 10px 14px;
+  }
+  .WWP-filter-tabs {
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+}
+@media (min-width: 1366px) {
+ 
+
+  .WWP-header {
+    margin-bottom: 5vh;
+  }
+
+  .WWP-title {
+    margin-bottom: 2.5vh;
+  }
+
+  .WWP-description {
+    width: 75vw;
+  }
+
+  .WWP-search-section {
+    margin-bottom: 3vh;
+  }
+
+  .WWP-search-container {
+    max-width: 36vw;
+  }
+
+  .WWP-search-input {
+    padding: 1.2vh 3.5vw 1.2vh 1.2vw;
+  }
+
+  .WWP-search-button {
+    right: 0.6vw;
+  }
+
+  .WWP-separator {
+    margin: 3vh auto;
+  }
+
+  .WWP-filter-section {
+    margin-bottom: 5vh;
+  }
+
+  .WWP-filter-tabs {
+    gap: 1.5vw;
+  }
+
+  .WWP-filter-tab {
+    padding: 1vh 2.2vw;
+  }
+
+  .WWP-WonderWorlds-grid {
+    gap: 2.5vw;
+    
+  }
+
+  .WWP-image-wrapper {
+    height: 35vh;
+  }
+
+  .WWP-card-content {
+    padding: 2vh 1.5vw;
+  }
+
+  .WWP-card-meta {
+    margin-bottom: 1.5vh;
+    gap: 1vw;
+  }
+
+  .WWP-meta-icon {
+    width: 1.2vw;
+    height: 1.2vw;
+  }
+
+ 
+}
+

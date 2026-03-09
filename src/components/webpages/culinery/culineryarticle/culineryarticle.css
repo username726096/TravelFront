@@ -1,0 +1,366 @@
+/* ----------------- Main Section Styling ----------------- */
+.CAA-trek-story {
+  padding: 6.25rem 0;
+  background-color: #F8F9F5; /* Light off-white background */
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease-out;
+}
+
+.CAA-trek-story.CAA-visible {
+  opacity: 1;
+  transform: translateY(0);
+  /* background-color: #eaede7; /* Optional: change background on visible */
+}
+
+.CAA-container {
+  max-width: calc(100vw - 80px); /* Adjusted max-width for wider content */
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* Header Section */
+.CAA-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.CAA-title {
+  font-size: 48px;
+  font-weight: 400; /* Changed to bold */
+  color: #333333;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: CAA-fadeInUp 1s ease-out 0.3s forwards;
+  
+  text-align: left;
+}
+
+
+@keyframes CAA-fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Carousel Section */
+.CAA-carousel-section {
+  margin-bottom: 3rem;
+}
+
+.CAA-carousel-container {
+  overflow: hidden;
+  user-select: none;
+  scroll-behavior: smooth;
+}
+
+.CAA-carousel-wrapper {
+  display: flex;
+  flex-wrap: nowrap;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  gap: 1.5rem;
+  will-change: transform;
+}
+
+/* Default desktop: 4 cards */
+.CAA-article-card {
+  flex: 0 0 calc((100% - 4.5rem) / 4); /* 4 cards, 3 gaps of 1.5rem = 4.5rem */
+  background: white;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Added box-shadow */
+}
+
+/* Staggered card animations */
+.CAA-visible .CAA-card-0 {
+  animation: CAA-cardFadeIn 0.8s ease-out 0.4s forwards;
+}
+.CAA-visible .CAA-card-1 {
+  animation: CAA-cardFadeIn 0.8s ease-out 0.5s forwards;
+}
+.CAA-visible .CAA-card-2 {
+  animation: CAA-cardFadeIn 0.8s ease-out 0.6s forwards;
+}
+.CAA-visible .CAA-card-3 {
+  animation: CAA-cardFadeIn 0.8s ease-out 0.7s forwards;
+}
+.CAA-visible .CAA-card-4 {
+  animation: CAA-cardFadeIn 0.8s ease-out 0.8s forwards;
+}
+.CAA-visible .CAA-card-5 {
+  animation: CAA-cardFadeIn 0.8s ease-out 0.9s forwards;
+}
+
+@keyframes CAA-cardFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.CAA-article-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.CAA-image-container {
+  position: relative;
+  width: 100%;
+    height: 355.94px;/* Kept original height */
+  overflow: hidden;
+}
+    .CAA-image-container {
+      cursor: pointer;
+    }
+
+.CAA-image-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.CAA-article-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.CAA-article-card:hover img {
+  transform: scale(1.08);
+}
+
+.CAA-card-content {
+  background: #eaede7; /* Changed to light gray background */
+  padding: 1.5rem;
+  font-family: 'Poppins';
+  font-style: italic;
+}
+
+/* Removed CAA-article-meta, CAA-date-info, CAA-author-info, CAA-calendar-icon, CAA-user-icon, CAA-calender, CAA-person */
+
+.CAA-article-title {
+  font-size: .875rem; /* Adjusted font size */
+  font-weight: 400;
+  color: #333333; /* Adjusted color */
+  line-height: 1.4;
+  margin: 0 0 0.5rem 0; /* Added margin-bottom */
+}
+
+.CAA-card-location {
+  font-size: .875rem; /* Adjusted font size */
+  font-weight: 400;
+  color: #333333; /* Adjusted color */
+  line-height: 1.4;
+  margin: 0 0 0.5rem 0; 
+}
+
+.CAA-card-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.CAA-card-price {
+  font-size: .875rem;
+  font-weight: 600;
+  color: #006E3C; /* Green color */
+}
+
+.CAA-card-duration {
+  font-size: .875rem;
+  color: #333333;
+  font-weight: 400;
+}
+.CAA-article-card:hover .CAA-card-content {
+  font-style: normal;
+  transition: font-style 0.3s ease;
+}
+
+/* Navigation Section */
+.CAA-navigation-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: CAA-fadeInUp 1s ease-out 0.7s forwards;
+}
+
+.CAA-nav-arrow {
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  object-fit: contain;
+}
+
+.CAA-nav-arrow:hover {
+  transform: scale(1.1);
+}
+
+.CAA-nav-arrow:active {
+  transform: scale(0.95);
+}
+
+.CAA-discover-btn {
+  background: transparent;
+  color: #58595a;
+  border: 2px solid #006e3c;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: CAA-fadeInUp 1s ease-out 0.9s forwards;
+  box-shadow: 0px 4px 4px 0px #00000026;
+}
+
+.CAA-discover-btn:hover {
+  background: #006e3c;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.CAA-discover-btn:active {
+  transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 1400px) {
+  .CAA-article-card {
+    flex: 0 0 calc((100% - 3rem) / 3); /* 3 cards for screens up to 1400px */
+  }
+}
+
+@media (min-width: 766px) and (max-width: 1024px) {
+  .CAA-article-card {
+    flex: 0 0 calc((100% - 1.5rem) / 2); /* 2 cards for screens up to 1024px */
+  }
+  .CAA-image-container {
+    height: 250px;
+  }
+  .CAA-container {
+    max-width: 100%;
+    padding: 0 2.1875rem;
+  }
+  .CAA-trek-story {
+    padding: 4.6875rem 0;
+  }
+  .CAA-title {
+    font-size: 2.5rem;
+  }
+  .CAA-nav-arrow {
+    display: none; /* Hide arrows on mobile */
+  }
+  .CAA-navigation-section {
+    justify-content: center; /* center the button */
+  }
+
+  .CAA-discover-btn {
+    margin: 0 auto; /* make sure it stays centered */
+  }
+
+ 
+}
+
+@media (max-width: 765px) {
+  .CAA-container {
+    max-width: calc(100vw - 40px);
+    padding: 0;
+  }
+  .CAA-title {
+    font-size: 2.2rem;
+    
+  }
+  .CAA-article-card {
+    flex: 0 0 100%; /* 1 card for screens up to 768px */
+  }
+  .CAA-carousel-wrapper {
+    gap: 1rem;
+  }
+  .CAA-navigation-section {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .CAA-nav-arrow {
+    display: none; /* Hide arrows on mobile */
+  }
+  .CAA-image-container {
+    height: 200px;
+  }
+    .CAA-navigation-section {
+    justify-content: center; /* center the button */
+  }
+
+  .CAA-discover-btn {
+    margin: 0 auto; /* make sure it stays centered */
+  }
+}
+
+@media (max-width: 480px) {
+  .CAA-title {
+    font-size: 1.875rem;
+  }
+  .CAA-trek-story {
+    padding: 4.375rem 0;
+  }
+  .CAA-description {
+    font-size: 1rem;
+  }
+  .CAA-article-title {
+    font-size: 1.125rem;
+  }
+}
+@media (min-width: 1366px) {
+  
+  .CAA-header {
+    margin-bottom: 6vh; /* scalable spacing below header */
+  }
+
+  .CAA-carousel-section {
+    margin-bottom: 4vh; /* proportional carousel spacing */
+  }
+
+  .CAA-carousel-wrapper {
+    gap: 2vw; /* spacing between cards scales */
+  }
+
+  .CAA-article-card {
+    flex: 0 0 calc((100% - 6vw) / 4); /* maintains 4 cards but uses scalable gap */
+  }
+
+  .CAA-image-container {
+    height: 45vh; /* image height scales with viewport */
+  }
+
+  .CAA-card-content {
+    padding: 2vh 2vw; /* scalable card padding */
+  }
+
+  .CAA-navigation-section {
+   
+    gap: 2vw;
+  }
+
+  .CAA-nav-arrow {
+    width: 3vw; /* arrow scales with viewport width */
+    height: 3vw;
+  }
+
+  .CAA-discover-btn {
+    padding: 1.5vh 3vw; /* scalable button padding */
+  }
+}
+

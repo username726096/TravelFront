@@ -1,0 +1,214 @@
+:root {
+  --navbar-height: 80px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --navbar-height: 60px;
+  }
+}
+
+.TPP1-hero-section {
+  position: relative;
+  max-width: 100%;
+  width: 100%;
+  padding: 0 3.125rem;
+  overflow: hidden;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(60px) scale(0.95);
+  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  min-height: 100vh;
+  background-color: #F8F9F5;
+}
+
+.TPP1-hero-section.TPP1-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.TPP1-hero-image-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.TPP1-hero-image-container {
+  width: 100%;
+  height: calc(100vh - var(--navbar-height));
+  max-height: none;
+  aspect-ratio: unset;
+  position: relative;
+  overflow: hidden;
+}
+
+.TPP1-hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.TPP1-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.15);
+  z-index: 3;
+}
+
+
+
+
+
+
+
+
+
+@keyframes D1-fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tour Details Section */
+.TPP1-tour-details {
+  width: 100%;
+  background-color: #F8F9F5;
+  padding: 3rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.TPP1-tour-info {
+  text-align: center;
+}
+
+.TPP1-tour-price {
+  color: #666;
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.TPP1-tour-title {
+  color: #333;
+  font-size: 48px;
+  font-weight: 400;
+  margin-bottom: 2rem;
+  line-height: 1.2;
+}
+
+.TPP1-tour-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.TPP1-tour-date,
+.TPP1-tour-location {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #666;
+  font-size: 1rem;
+}
+
+.TPP1-calendar-icon,
+.TPP1-location-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.TPP1-description{
+color: #666666;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 30px;
+    text-align: left;
+    font-family: 'Poppins';
+}
+
+/* Media Queries */
+@media (max-width: 1366px) {
+  
+  
+  .TPP1-tour-title {
+    font-size: 2.3rem;
+  }
+}
+
+@media (max-width: 1280px) {
+ 
+  .TPP1-tour-title {
+    font-size: 2.1rem;
+  }
+}
+
+@media (min-width: 766px) and (max-width: 1024px) {
+  .TPP1-hero-section {
+    padding: 0 2.1875rem;
+  }
+  
+  .TPP1-tour-details {
+    padding: 4.6875rem 0;
+  }
+  .TPP1-tour-title {
+    font-size: 2.8125rem;
+  }
+  .TPP1-tour-meta {
+    gap: 2rem;
+  }
+  .TPP1-description {
+    font-size: 1.25rem;
+    text-align: left;
+  }
+}
+
+@media (max-width: 765px) {
+  .TPP1-hero-section {
+    padding: 0 1.25rem;
+  }
+  
+  .TPP1-tour-details {
+    padding: 4.375rem 0;
+  }
+  .TPP1-tour-title {
+    font-size: 2.1875rem;
+  }
+  .TPP1-tour-meta {
+    gap: 1.5rem;
+  }
+  .TPP1-description {
+    font-size: 1rem;
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+ 
+
+ 
+ 
+ 
+  
+  .TPP1-tour-meta {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}

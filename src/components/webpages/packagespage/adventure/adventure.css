@@ -1,0 +1,224 @@
+.ACTA-section {
+  padding: 0;
+  background-color: #f8f9fa;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease-out;
+  /* Removed overflow: hidden to allow modal to display properly */
+}
+
+.ACTA-section.ACTA-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ACTA-container {
+  max-width: 100%;
+  position: relative;
+}
+
+.ACTA-content-wrapper {
+  display: flex;
+  width: 100%;
+  height: 755.4px; /* Move height here */
+  margin: 0;
+  padding: 0;
+  /* Added overflow: hidden here instead to maintain visual layout */
+  overflow: hidden;
+}
+
+.ACTA-text-side {
+  background: linear-gradient(135deg, #5a8a7a 0%, #6b9b8a 100%);
+  background-image: url("../../../../assets//image/packagesSection/Adventure/greenbackground.png");
+  background-size: cover;
+  background-position: center;
+  background-blend-mode: overlay;
+  display: flex;
+    align-items: center;
+    justify-content: left;
+    padding: 60px 3.125rem;
+    width: 50%;
+    height: 100%;
+    flex-shrink: 0;
+}
+
+.ACTA-text-content {
+  max-width: 100%;
+  color: white;
+}
+
+.ACTA-title {
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 20px 0;
+  color: #FFFFFF;
+}
+
+.ACTA-description {
+  font-size: 18px;
+  line-height: 1.6;
+  margin: 0 0 20px 0;
+  color:#FFFFFF;
+  font-weight: 400;
+  font-family: 'Poppins';
+}
+
+.ACTA-contact-info {
+  
+  margin: 0 0 20px 0;
+}
+
+.ACTA-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.ACTA-contact-icon {
+  text-align: center;
+}
+
+.ACTA-img {
+  width: 1rem;
+  height: 1rem;
+}
+
+.ACTA-contact-text {
+  font-size: 18px;
+  
+    color:#FFFFFF;
+  font-weight: 400;
+  font-family: 'Poppins';
+}
+
+.ACTA-book-button {
+  background: transparent;
+  border: 2px solid white;
+  color: white;
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.ACTA-book-button:hover {
+  background: white;
+  color: #5a8a7a;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.ACTA-image-side {
+  position: relative;
+  overflow: hidden;
+  width: 50%;
+  height: 100%; /* Match parent height */
+  flex-shrink: 0;
+}
+
+.ACTA-mountain-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block; /* Remove inline gap */
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 766px) and (max-width: 1024px) {
+   .ACTA-container {
+    width: 100%;
+    position: static;
+    left: auto;
+    right: auto;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .ACTA-content-wrapper {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .ACTA-text-side {
+    width: 100%;
+ padding: 4.6875rem  2.1875rem;
+    min-height: 400px;
+    height: auto;
+  }
+
+    .ACTA-title {
+    font-size: 2.5rem;
+  }
+
+  .ACTA-description {
+    font-size: 1.0625rem;
+  }
+
+  .ACTA-contact-text {
+    font-size: 0.8rem;
+  }
+
+  .ACTA-image-side {
+    width: 100%;
+    min-height: 300px;
+    height: 300px;
+  }
+}
+/* Mobile Responsiveness */
+@media (max-width: 765px) {
+  .ACTA-container {
+    width: 100%;
+    position: static;
+    left: auto;
+    right: auto;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .ACTA-content-wrapper {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .ACTA-text-side {
+    width: 100%;
+ padding: 4.375rem  16px;
+    min-height: 400px;
+    height: auto;
+  }
+
+    .ACTA-title {
+    font-size: 1.875rem;
+  }
+
+  .ACTA-description {
+    font-size: 1rem;
+  }
+
+  .ACTA-contact-text {
+    font-size: 0.8rem;
+  }
+
+  .ACTA-image-side {
+    width: 100%;
+    min-height: 300px;
+    height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+
+
+
+  .ACTA-book-button {
+    padding: 10px 25px;
+    font-size: 0.9rem;
+  }
+}

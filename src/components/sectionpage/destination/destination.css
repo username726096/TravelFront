@@ -1,0 +1,461 @@
+.ED1-enhanced-destinations {
+  padding: 6.25rem 0;
+  background-color: #f8f9fa;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease-out;
+}
+
+.ED1-enhanced-destinations.ED1-visible {
+  opacity: 1;
+  transform: translateY(0);
+  background-color: #EAEDE7;
+}
+
+.ED1-container {
+  max-width: calc(100vw - 80px);
+  margin: 0 3rem;
+  padding: 0 0.33rem;
+}
+
+.ED1-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.ED1-title {
+  font-size: 48px;
+    font-weight: 400;
+    color: #333333;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: ED-fadeInUp 1s ease-out 0.3s forwards;
+  text-shadow: 0px 4px 8px rgba(0, 0, 0, 0.102);
+}
+
+.ED1-description {
+  font-size: 1.125rem;
+  color: #666666;
+  line-height: 1.6;
+  width: 1009px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: ED-fadeInUp 1s ease-out 0.5s forwards;
+  font-family: "Poppins";
+}
+
+@keyframes ED-fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ED1-carousel-section {
+  margin-bottom: 3rem;
+}
+
+.ED1-carousel-container {
+  overflow: hidden;
+  user-select: none;
+}
+
+.ED1-carousel-wrapper {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  gap: 2rem;
+  will-change: transform;
+}
+
+.ED1-destination-card {
+  flex: 0 0 calc((100% - 4rem) / 3);
+  background: none;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+}
+
+.ED1-visible .ED1-card-0 { animation: ED-cardFadeIn 0.8s ease-out 0.4s forwards; }
+.ED1-visible .ED1-card-1 { animation: ED-cardFadeIn 0.8s ease-out 0.5s forwards; }
+.ED1-visible .ED1-card-2 { animation: ED-cardFadeIn 0.8s ease-out 0.6s forwards; }
+.ED1-visible .ED1-card-3 { animation: ED-cardFadeIn 0.8s ease-out 0.7s forwards; }
+.ED1-visible .ED1-card-4 { animation: ED-cardFadeIn 0.8s ease-out 0.8s forwards; }
+.ED1-visible .ED1-card-5 { animation: ED-cardFadeIn 0.8s ease-out 0.9s forwards; }
+
+@keyframes ED-cardFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ED1-destination-card:hover {
+  transform: translateY(-8px) scale(1.02);
+}
+
+.ED1-image-container {
+  position: relative;
+  width: 100%;
+      height: 525px;
+  overflow: hidden;
+}
+
+.ED1-image-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ED1-destination-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.ED1-destination-card:hover img {
+  transform: scale(1.08);
+}
+
+.ED1-card-content {
+  background: none;
+  padding: 1.5rem 0.1rem;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  font-style: italic;
+  font-family: "Poppins";
+}
+
+.ED1-destination-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 0.5rem;
+}
+
+.ED1-tours-count {
+  font-size: 1rem;
+  color: #666666;
+  margin: 0;
+}
+
+.ED1-navigation-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: ED-fadeInUp 1s ease-out 0.7s forwards;
+}
+
+.ED1-nav-arrow {
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  object-fit: contain;
+}
+
+.ED1-nav-arrow:hover {
+  transform: scale(1.1);
+}
+.ED1-nav-arrow:active {
+  transform: scale(0.95);
+}
+
+.ED1-discover-btn {
+  background: transparent;
+  color: #58595A;
+  border: 2px solid #006E3C;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: G-fadeInUp 1s ease-out 0.9s forwards;
+  box-shadow: 0px 4px 4px 0px #00000026;
+  font-family: "Poppins";
+}
+
+.ED1-discover-btn:hover {
+  background: #006E3C;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.ED1-discover-btn:active {
+  transform: translateY(0);
+}
+
+/* ----- Mobile-specific Discover Button Wrapper ----- */
+.ED1-mobile-discover-wrapper {
+  display: none;
+  text-align: center;
+
+}
+.ED1-destination-card:hover .ED1-card-content {
+  font-style: normal;
+  transition: font-style 0.3s ease; /* smooth transition */
+}
+
+/* ---------------- Responsive Styles ---------------- */
+@media (min-width: 766px) and (max-width: 1024px) {
+  .ED1-carousel-wrapper {
+    flex-direction: row;
+    gap: 0;
+    width: 100%;
+    max-width: 100vw;
+  }
+
+  .ED1-destination-card {
+    flex: 0 0 100%;
+    max-width: 100%;
+    min-width: 100%;
+    padding: 0 0.5rem;
+    box-sizing: border-box;
+  }
+
+  .ED1-carousel-container {
+    overflow: hidden;
+    display: block;
+    scroll-snap-type: none;
+  }
+
+  .ED1-navigation-section {
+    display: none !important;
+  }
+
+  .ED1-description {
+    width: 100%;
+   
+    text-align: left;
+    font-size: 1.0625rem;
+  }
+  .ED1-title {
+    font-size: 2.1875rem;
+    
+  }
+
+  .ED1-tours-count {
+    top: 0.5rem;
+    position: relative;
+  }
+
+  .ED1-container {
+    padding: 0 0;
+    max-width: 100%;
+    padding: 0 2.1875rem;
+    margin: 0;
+    
+  }
+  .ED1-image-container {
+    height: 400px;
+  }
+
+  /* Hide desktop button on mobile/tablet */
+  .ED1-discover-btn-desktop {
+    display: none;
+  }
+
+  /* Show mobile-specific wrapper and button */
+  .ED1-mobile-discover-wrapper {
+    display: block;
+  }
+
+  .ED1-discover-btn-mobile {
+    background: transparent;
+  color: #58595A;
+  border: 2px solid #006E3C;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: G-fadeInUp 1s ease-out 0.9s forwards;
+  box-shadow: 0px 4px 4px 0px #00000026;
+  font-family: "Poppins";
+  }
+
+  .ED1-discover-btn-mobile:hover {
+    background-color: #006E3C;
+    color: white;
+  }
+  .ED1-enhanced-destinations {
+    padding: 4.6875rem 0;
+  }
+
+  .ED1-discover-btn-mobile:active {
+    transform: scale(0.98);
+  }
+   .ED1-carousel-section {
+    margin-bottom: 0.8rem;
+}
+.ED1-header {
+  text-align: left;
+}
+  
+}
+
+@media screen and (max-width: 765px) {
+  .ED1-carousel-wrapper {
+    flex-direction: row;
+    gap: 0;
+    width: 100%;
+    max-width: 100vw;
+  }
+
+  .ED1-destination-card {
+    flex: 0 0 100%;
+    max-width: 100%;
+    min-width: 100%;
+    padding: 0 0.5rem;
+    box-sizing: border-box;
+  }
+
+  .ED1-carousel-container {
+    overflow: hidden;
+    display: block;
+    scroll-snap-type: none;
+  }
+
+  .ED1-navigation-section {
+    display: none !important;
+  }
+
+  .ED1-description {
+    width: 100%;
+   
+    text-align: left;
+    font-size: 1rem;
+  }
+  .ED1-title {
+    font-size: 1.875rem;
+    
+  }
+
+  .ED1-tours-count {
+    top: 0.5rem;
+    position: relative;
+  }
+
+  .ED1-container {
+    padding: 0 0;
+    max-width: 100%;
+    padding: 0 1.25rem;
+    margin: 0;
+    
+  }
+
+  /* Hide desktop button on mobile/tablet */
+  .ED1-discover-btn-desktop {
+    display: none;
+  }
+
+  /* Show mobile-specific wrapper and button */
+  .ED1-mobile-discover-wrapper {
+    display: block;
+  }
+
+  .ED1-discover-btn-mobile {
+    background: transparent;
+  color: #58595A;
+  border: 2px solid #006E3C;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: G-fadeInUp 1s ease-out 0.9s forwards;
+  box-shadow: 0px 4px 4px 0px #00000026;
+  font-family: "Poppins";
+  }
+
+  .ED1-discover-btn-mobile:hover {
+    background-color: #006E3C;
+    color: white;
+  }
+  .ED1-enhanced-destinations {
+    padding: 4.375rem 0;
+  }
+
+  .ED1-discover-btn-mobile:active {
+    transform: scale(0.98);
+  }
+   .ED1-carousel-section {
+    margin-bottom: 0.8rem;
+}
+.ED1-header {
+  text-align: left;
+}
+  
+}
+
+@media screen and (max-width: 480px) {
+  .ED1-image-container {
+    height: 280px;
+  }
+}
+@media (min-width: 1920px) {
+  .ED1-image-container {
+    height: 90%;
+  }
+ 
+}
+
+/* Replace the individual card animations with this more flexible approach */
+
+.ED1-destination-card {
+  flex: 0 0 calc((100% - 4rem) / 3);
+  background: none;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* Remove the initial opacity and transform - they'll be handled by animation */
+}
+
+/* Apply animation to ALL cards when visible, not just first 6 */
+.ED1-visible .ED1-destination-card {
+  animation: ED-cardFadeIn 0.8s ease-out forwards;
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+}
+
+/* Stagger the animation for first 10 cards */
+.ED1-visible .ED1-card-0 { animation-delay: 0.4s; }
+.ED1-visible .ED1-card-1 { animation-delay: 0.5s; }
+.ED1-visible .ED1-card-2 { animation-delay: 0.6s; }
+.ED1-visible .ED1-card-3 { animation-delay: 0.7s; }
+.ED1-visible .ED1-card-4 { animation-delay: 0.8s; }
+.ED1-visible .ED1-card-5 { animation-delay: 0.9s; }
+.ED1-visible .ED1-card-6 { animation-delay: 1.0s; }
+.ED1-visible .ED1-card-7 { animation-delay: 1.1s; }
+.ED1-visible .ED1-card-8 { animation-delay: 1.2s; }
+.ED1-visible .ED1-card-9 { animation-delay: 1.3s; }
+
+/* For any cards beyond the 10th, use a default delay */
+.ED1-visible .ED1-destination-card:nth-child(n+11) {
+  animation-delay: 1.4s;
+}
+
+@keyframes ED-cardFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

@@ -1,0 +1,236 @@
+/* ===== Base Desktop Styles ===== */
+.navbar {
+  background-color: #F8F9F5;
+
+  /* Sticky — mirrors: position: fixed; left: 0; top: 0; width: 100% from the SCSS */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  z-index: 95; /* matches SCSS z-index: 102 */
+  padding-right: 46px;
+  padding-left: 46px;
+
+  /* Smooth hide/show — mirrors: transition: transform 0.1s ease-in-out from SCSS */
+  transition: transform 0.3s ease-in-out;
+
+  /* Subtle shadow like the SCSS .transparent rule */
+  box-shadow: 0px 4px 10px 0px #00000026;
+}
+
+/* Hide on scroll down — mirrors: &.hidden { transform: translateY(-100%) } */
+.navbar--hidden {
+  transform: translateY(-100%);
+}
+
+/* Show on scroll up — mirrors: &.visible { transform: translateY(0) } */
+.navbar--visible {
+  transform: translateY(0);
+}
+
+.navbar--packages {
+  background-color: #F8F9F5;
+}
+
+.navbar-container {
+  max-width: 100%;
+  padding: 0 1rem;
+}
+
+.navbar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 5rem;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo-image {
+  height: 2.5rem;
+  width: auto;
+}
+
+/* Menu hidden by default (mobile-first) */
+.navbar-menu {
+  display: none;
+  align-items: center;
+  gap: 2rem;
+}
+
+.navbar-link {
+  color: #333333;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  margin-top: 3px;
+  font-size: 18px;
+}
+
+.navbar-link:hover {
+  color: #059669;
+}
+
+.navbar-dropdown {
+  position: relative;
+}
+
+.navbar-dropdown-button {
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #333333;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.navbar-dropdown-button:hover {
+  color: #059669;
+}
+
+.dropdown-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 199%;
+  left: 0;
+  margin-top: 0.5rem;
+  width: 12rem;
+  background-color: #F8F9F5;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+              0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+  padding: 0.5rem 0;
+}
+
+/* Dropdown item — mirrors .navOption animation from SCSS */
+.dropdown-item {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: #374151;
+  text-decoration: none;
+  transition: all 0.2s ease;
+
+  /* Slide-down entrance — mirrors @keyframes slideDown from SCSS */
+  transform: translateY(-0.5rem);
+  opacity: 0;
+  animation: dropdownSlideDown 0.3s forwards;
+  cursor: pointer;
+}
+
+@keyframes dropdownSlideDown {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-item:hover {
+  background-color: #ecfdf5;
+  color: #059669;
+}
+
+/* Mobile menu toggle button */
+.mobile-menu-button {
+  display: block;
+}
+
+.mobile-button {
+  color: #374151;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.mobile-button:hover {
+  color: #059669;
+}
+
+.mobile-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* ===== Responsive Breakpoints ===== */
+@media (min-width: 640px) {
+  .navbar-container {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .navbar {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .navbar-container {
+    padding: 0 0.8rem;
+  }
+  .navbar-menu {
+    display: flex;
+  }
+  .mobile-menu-button {
+    display: none;
+  }
+}
+
+@media (min-width: 766px) and (max-width: 1023px) {
+  .navbar-menu {
+    display: none;
+  }
+  .navbar-container {
+    padding: 0 2rem;
+  }
+  .navbar {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .mobile-menu-button {
+    display: block;
+  }
+}
+
+@media (max-width: 765px) {
+  .navbar {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .navbar-link {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .navbar-link {
+    font-size: 15px;
+  }
+  .dropdown-menu {
+    width: 100vw;
+    left: 0;
+    border-radius: 0;
+  }
+}
+
+@media (min-width: 1366px) {
+  .navbar-container {
+    padding: 0 1.7rem;
+  }
+}

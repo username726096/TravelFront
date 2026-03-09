@@ -1,0 +1,505 @@
+/* Container and Layout */
+.GG1-container {
+    margin: 0 2rem;
+    background-color: #F8F9F5;
+}
+
+.GG1-padding-horizontal {
+  padding-left: 1.1rem;
+  padding-right: 1.1rem;
+}
+
+.GG1-padding-vertical-large {
+  padding-bottom: 6.25rem;
+}
+
+.GG1-padding-all {
+  padding: 1rem;
+}
+
+.GG1-padding-small {
+  padding: 0.5rem 1rem;
+}
+
+/* Typography */
+.GG1-title-large {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+
+.GG1-font-bold {
+  font-weight: 700;
+}
+
+.GG1-text-center {
+  text-align: center;
+}
+
+.GG1-text-white {
+  color: white;
+}
+
+/* Spacing */
+.GG1-margin-bottom-large {
+  margin-bottom: 2rem;
+}
+
+.GG1-margin-bottom-medium {
+  margin-bottom: 1rem;
+}
+
+.GG1-gap-medium {
+  gap: 1rem;
+}
+
+.GG1-vertical-spacing > * + * {
+  margin-top: 1rem;
+}
+
+/* Masonry Layout using Columns */
+.GG1-grid {
+  column-count: 3;       /* number of columns on desktop */
+  column-gap: 1rem;      /* gap between columns */
+}
+
+@media (max-width: 1024px) {
+  .GG1-grid {
+    column-count: 2;     /* 2 columns on tablet */
+  }
+}
+
+@media (max-width: 768px) {
+  .GG1-grid {
+    column-count: 1;     /* 1 column on mobile */
+  }
+}
+
+.GG1-grid-item {
+  break-inside: avoid;   /* prevent items from breaking across columns */
+  margin-bottom: 1rem;   /* spacing between items vertically */
+}
+
+/* Display and Positioning */
+.GG1-position-relative {
+  position: relative;
+}
+
+.GG1-position-absolute {
+  position: absolute;
+}
+
+.GG1-position-fixed {
+  position: fixed;
+  z-index: 999;
+}
+
+.GG1-fill-screen {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.GG1-top-small {
+  top: 1rem;
+}
+
+.GG1-right-small {
+  right: 1rem;
+}
+
+.GG1-bottom-small {
+  bottom: 1rem;
+}
+
+.GG1-center-horizontal {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.GG1-center-vertical {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.GG1-layer-top {
+  z-index: 50;
+}
+
+/* Flexbox */
+.GG1-flex-container {
+  display: flex;
+}
+
+.GG1-center-items {
+  align-items: center;
+}
+
+.GG1-center-content {
+  justify-content: center;
+}
+
+/* Sizing */
+.GG1-full-width {
+  width: 100%;
+}
+
+.GG1-auto-height {
+  height: auto;
+}
+
+.GG1-icon-size {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.GG1-arrow-image {
+  width: 3rem;
+  height: 3rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  opacity: 0.9;
+}
+
+
+.GG1-modal-image {
+  width: 100%;        /* width dominates */
+  height: auto;       /* maintain aspect ratio */
+  max-height: 100%;   /* optional max vertical limit */
+  object-fit: contain;
+}
+
+.GG1-modal-max-width {
+  max-width: 56rem;
+}
+
+.GG1-full-height {
+  max-height: 100%;
+}
+
+.GG1-max-full-width {
+  max-width: 100%;
+}
+
+.GG1-screen-height {
+  min-height: 100vh;
+}
+
+/* Background */
+.GG1-background-light-gray {
+  background-color: #f9fafb;
+}
+
+.GG1-background-black {
+  background-color: black;
+}
+
+.GG1-background-dark-overlay {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.GG1-background-semi-transparent {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Overflow */
+.GG1-hide-overflow {
+  overflow: hidden;
+}
+
+/* Cursor */
+.GG1-clickable {
+  cursor: pointer;
+}
+
+/* Object Fit */
+.GG1-image-cover {
+  object-fit: cover;
+}
+
+.GG1-image-contain {
+  object-fit: contain;
+}
+
+/* Arrow Button Styling */
+.GG1-arrow-button {
+    background: transparent;
+  border: none;
+  padding: 1rem;
+  transition: all 0.3s ease;
+}
+
+.GG1-arrow-button:hover {
+  transform: translateY(-50%) scale(1.1); 
+}
+
+.GG1-arrow-button:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.GG1-arrow-button:hover .GG1-arrow-image {
+  opacity: 1;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.7));
+}
+
+/* Fixed Arrow Positioning */
+.GG1-left-arrow-fixed {
+  left: 3rem;
+  z-index: 60;
+}
+
+.GG1-right-arrow-fixed {
+  right: 3rem;
+  z-index: 60;
+}
+
+.GG1-center-vertical-fixed {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Transitions */
+.GG1-smooth-shadow {
+  transition-property: box-shadow;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+.GG1-smooth-transform {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+.GG1-smooth-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.GG1-animation-medium {
+  transition-duration: 300ms;
+}
+
+/* Hover Effects */
+.GG1-hover-group:hover .GG1-scale-on-hover {
+  transform: scale(1.05);
+}
+
+.GG1-hover-shadow-large:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+              0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.GG1-hover-darker:hover {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* Responsive Overrides */
+@media (max-width: 1024px) {
+  .GG1-padding-vertical-large {
+    padding-bottom: 4.6875rem;
+  }
+  .GG1-padding-horizontal {
+    padding-left: 2.1875rem;
+    padding-right: 2.1875rem;
+  }
+  .GG1-container {
+    margin: 0;
+  }
+  .GG1-arrow-image {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .GG1-container {
+    margin: 0;
+  }
+  .GG1-padding-vertical-large {
+    padding-bottom: 4.6875rem;
+  }
+  .GG1-padding-horizontal {
+    padding-left: 2.1875rem;
+    padding-right: 2.1875rem;
+  }
+}
+
+/* Desktop: large screens */
+@media (min-width: 1366px) {
+  .GG1-modal-max-width {
+    max-width: 80rem;
+  }
+
+  .GG1-modal-image {
+    width: 90vw;
+    height: 90vh;
+  }
+
+  .GG1-arrow-image {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .GG1-left-arrow-fixed {
+    left: 4rem;
+  }
+
+  .GG1-right-arrow-fixed {
+    right: 4rem;
+  }
+}
+
+/* Small screens */
+@media (max-width: 480px) {
+  .GG1-left-arrow-fixed {
+    left: 1rem;
+  }
+  
+  .GG1-right-arrow-fixed {
+    right: 1rem;
+  }
+  
+  .GG1-arrow-image {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  
+  .GG1-arrow-button {
+    padding: 0.5rem;
+  }
+}
+
+/* SVG utilities */
+.GG1-svg-no-fill {
+  fill: none;
+}
+
+.GG1-svg-current-color {
+  stroke: currentColor;
+}
+
+.GG1-svg-thick-stroke {
+  stroke-width: 2;
+}
+
+.GG1-svg-round-caps {
+  stroke-linecap: round;
+}
+
+.GG1-svg-round-joins {
+  stroke-linejoin: round;
+}
+/* ── Gallery Controls Row ─────────────────────────────────────────────────── */
+.GG1-controls-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+/* ── Media Select (Images / Videos toggle) ────────────────────────────────── */
+.GG1-media-select-wrapper {
+  flex-shrink: 0;
+}
+
+.GG1-media-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #fff;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  padding: 8px 36px 8px 14px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.GG1-media-select:hover {
+  border-color: #9ca3af;
+}
+
+.GG1-media-select:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+/* ── Filter Section ───────────────────────────────────────────────────────── */
+.GG1-filter-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+/* ── Filter Tab ───────────────────────────────────────────────────────────── */
+.GG1-filter-tab {
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1.5px solid #e5e7eb;
+  background: #fff;
+  color: #6b7280;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.GG1-filter-tab:hover {
+  border-color: #9ca3af;
+  color: #374151;
+}
+
+.GG1-filter-tab.GG1-active {
+  background: #111827;
+  border-color: #111827;
+  color: #fff;
+}
+
+/* ── Filter Tab Group (tab + admin buttons inline) ────────────────────────── */
+.GG1-filter-tab-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── Empty State ──────────────────────────────────────────────────────────── */
+.GG1-empty-state {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 0.9375rem;
+  padding: 48px 0;
+  width: 100%;
+}.GG1-close-button {
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.GG1-close-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}

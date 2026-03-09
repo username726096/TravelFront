@@ -1,0 +1,372 @@
+/* ----------------- Main Section Styling ----------------- */
+.SAA-similar-others {
+  padding: 6.25rem 0;
+  background-color: #F8F9F5;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease-out;
+}
+
+.SAA-similar-others.SAA-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.SAA-container {
+  margin: 0 auto;
+  padding: 0 3.125rem;
+}
+
+.SAA-header {
+  margin-bottom: 3rem;
+}
+
+.SAA-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0;
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(-30px);
+  animation: SAA-slideInDown 1s ease-out 0.3s forwards;
+}
+
+.SAA-slider-section {
+  position: relative;
+  margin-bottom: 3rem;
+}
+
+.SAA-cards-container {
+  overflow: hidden;
+  user-select: none;
+  width: 100%;
+  height: 100%;
+}
+
+.SAA-cards-wrapper {
+  display: flex;
+  transition: transform 0.5s ease;
+  gap: 1.5rem;
+}
+
+.SAA-tour-card {
+  flex: 0 0 calc((100% - 4.5rem) / 4);
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.3s ease;
+}
+
+.SAA-tour-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.SAA-card-image {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.SAA-image-wrapper {
+  width: 100%;
+  height: 322px;
+  overflow: hidden;
+}
+
+.SAA-card-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.SAA-tour-card:hover .SAA-card-image img {
+  transform: scale(1.05);
+}
+
+.SAA-card-content {
+  padding: 1.5rem;
+  background-color: #EAEDE7;
+  font-style: italic;
+}
+
+
+.SAA-card-title {
+  font-size: 14px;
+  font-weight: 400;
+  color: #333333;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.3;
+  font-family: 'Poppins';
+}
+
+.SAA-card-subtitle {
+  font-size: 14px;
+  color: #333333;
+  margin: 0 0 1rem 0;
+  line-height: 1.4;
+  font-weight: 400;
+  font-family: 'Poppins';
+}
+
+.SAA-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.SAA-price {
+  font-size: 14px;
+  font-weight: 600;
+  color: #006E3C;
+}
+
+.SAA-duration {
+  
+  color: #333333;
+  font-size: 14px;
+  font-weight: 600;
+  
+  
+}
+.SAA-tour-card:hover .SAA-card-content {
+  background-color: #dfe3da; /* slightly darker to show hover */
+  transition: all 0.3s ease;
+  font-style: normal; /* remove italic on hover */
+}
+
+/* Optional: smooth text change */
+.SAA-card-content {
+  transition: background-color 0.3s ease, font-style 0.3s ease;
+}
+
+/* Controls Container - Flex layout for arrows and button */
+.SAA-controls-container {
+  display: flex;
+    /* justify-content: center; */
+    /* align-items: center; */
+    gap: 2rem;
+    margin-top: 3rem;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: SAA-fadeInUp 1s ease-out 0.9s forwards;
+    justify-content: space-between;
+}
+
+.SAA-nav-arrow {
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0.8;
+}
+
+.SAA-nav-arrow:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.SAA-nav-arrow:active {
+  transform: scale(0.95);
+}
+
+/* Discover More Button */
+.SAA-discover-btn {
+  background: transparent;
+  color: #58595a;
+    border: 2px solid #006e3c;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0px 4px 4px 0px #00000026;
+  font-family: "Poppins", sans-serif;
+}
+
+.SAA-discover-btn:hover {
+  background: #006e3c;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.SAA-discover-btn:active {
+  transform: translateY(0);
+}
+
+/* Remove the old navigation and button container styles */
+.SAA-navigation {
+  display: none;
+}
+
+.SAA-button-container {
+  display: none;
+}
+
+/* Animation triggers */
+.SAA-visible .SAA-card-0 {
+  animation: SAA-fadeInUp 0.8s ease-out 0.4s forwards;
+}
+
+.SAA-visible .SAA-card-1 {
+  animation: SAA-fadeInUp 0.8s ease-out 0.5s forwards;
+}
+
+.SAA-visible .SAA-card-2 {
+  animation: SAA-fadeInUp 0.8s ease-out 0.6s forwards;
+}
+
+.SAA-visible .SAA-card-3 {
+  animation: SAA-fadeInUp 0.8s ease-out 0.7s forwards;
+}
+
+.SAA-visible .SAA-card-4 {
+  animation: SAA-fadeInUp 0.8s ease-out 0.8s forwards;
+}
+
+.SAA-visible .SAA-card-5 {
+  animation: SAA-fadeInUp 0.8s ease-out 0.9s forwards;
+}
+
+@keyframes SAA-slideInDown {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes SAA-fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ----------------- Responsive Design ----------------- */
+
+/* Tablet: 3 cards */
+@media (min-width: 766px) and (max-width: 1024px) {
+  .SAA-cards-wrapper {
+    gap: 1rem;
+  }
+  .SAA-container {
+    padding: 0 2.1875rem;
+  }
+   .SAA-similar-others {
+    padding: 4.6875rem 0;
+  }
+
+  .SAA-title {
+    font-size: 2.5rem;
+  }
+
+  .SAA-tour-card {
+    flex: 0 0 calc((100% - 1rem) / 2);
+  }
+
+  .SAA-image-wrapper {
+    height: 180px;
+  }
+
+  .SAA-card-content {
+    padding: 1rem;
+  }
+
+  .SAA-controls-container {
+    gap: 1.5rem;
+  }
+
+  .SAA-nav-arrow{
+    display: none;
+  }
+   .SAA-controls-container {
+    justify-content: center; /* Center the button horizontally */
+  }
+  
+  .SAA-discover-btn {
+    /* optional: ensure the button does not shrink or align weirdly */
+    margin: 0 auto;
+  }
+}
+
+/* Small Tablet: 2 cards */
+@media (max-width: 765px) {
+    .SAA-cards-wrapper {
+    gap: 1rem;
+  }
+  .SAA-container {
+    padding: 0 16px;
+  }
+   .SAA-similar-others {
+    padding: 4.375rem 0;
+  }
+
+  .SAA-title {
+    font-size: 1.875rem;
+  }
+
+  .SAA-tour-card {
+    flex: 0 0 calc((100% - 1rem) / 2);
+  }
+
+  .SAA-image-wrapper {
+    height: 180px;
+  }
+
+  .SAA-card-content {
+    padding: 1rem;
+  }
+
+  .SAA-controls-container {
+    gap: 1.5rem;
+  }
+
+  .SAA-nav-arrow{
+    display: none;
+  }
+   .SAA-controls-container {
+    justify-content: center; /* Center the button horizontally */
+  }
+  
+  .SAA-discover-btn {
+    /* optional: ensure the button does not shrink or align weirdly */
+    margin: 0 auto;
+  }
+}
+
+/* Mobile: 1 card */
+@media (max-width: 480px) {
+ 
+
+
+  .SAA-tour-card {
+    flex: 0 0 calc(100% - 1rem);
+    margin: 0 0.5rem;
+  }
+
+  .SAA-image-wrapper {
+    height: 160px;
+  }
+
+ 
+
+  
+
+  .SAA-duration {
+    font-size: 0.85rem;
+  }
+
+  .SAA-controls-container {
+    gap: 1rem;
+  }
+
+ 
+
+}
+

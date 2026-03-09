@@ -1,0 +1,88 @@
+.custom-select {
+  position: relative;
+  // font-family: Arial;
+
+  .select-selected {
+    background-color: rgb(174, 192, 209);
+    padding: 0.5rem;
+    width: 12.5rem;
+  
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+
+    .select-arrow {
+      // padding-left: 7rem;
+    }
+  }
+
+  .select-items {
+    background-color: DodgerBlue;
+      height: 5rem;
+    overflow-y: scroll;
+
+    display: block;
+    width: 12.5rem;
+    position: absolute;
+    z-index: 5;
+
+    &.select-hide {
+      display: none;
+    }
+
+    div {
+      color: #ffffff;
+      padding: 8px 16px;
+      border: 1px solid transparent;
+      border-color: transparent transparent rgba(0, 0, 0, 0.1) transparent;
+      cursor: pointer;
+      user-select: none;
+
+      &:hover,
+      &.same-as-selected {
+        background-color: rgba(0, 0, 0, 0.1);
+      }
+    }
+  }
+}
+
+.custom-select {
+  position: relative;
+  width: 100%;
+
+  .select-selected {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+    // keep your existing styles below this line
+  }
+
+  .select-items {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 9999;      // high enough to float above all sibling inputs
+    background: #fff;
+    border: 1px solid #ccc;
+    border-top: none;
+    max-height: 220px;
+    overflow-y: auto;
+
+    div {
+      padding: 8px 12px;
+      cursor: pointer;
+
+      &:hover {
+        background: #f0f0f0;
+      }
+    }
+  }
+
+  .select-hide {
+    display: none;
+  }
+}

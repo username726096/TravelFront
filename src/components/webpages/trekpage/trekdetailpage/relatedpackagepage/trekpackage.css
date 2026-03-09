@@ -1,0 +1,610 @@
+.TP2-packages {
+  padding: 6.25rem 0;
+  background-color: #eaede7;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease-out;
+}
+
+
+.TP2-packages.TP2-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.TP2-container {
+  max-width: calc(100vw - 80px);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.TP2-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.TP2-title {
+  font-size: 3rem;
+  font-weight: 400;
+  color: #333333;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: TP2-fadeInUp 1s ease-out 0.3s forwards;
+  text-shadow: 0px 4px 8px rgba(0, 0, 0, 0.102);
+  text-align: left;
+}
+
+
+
+@keyframes TP2-fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Search Section */
+.TP2-search-section {
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.TP2-search-container {
+  position: relative;
+  max-width: 500px;
+  width: 100%;
+}
+
+.TP2-search-input {
+  width: 100%;
+  padding: 12px 50px 12px 16px;
+  border: 1px solid #66666633;
+  font-size: 1rem;
+  font-family: "Poppins";
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.TP2-search-input:focus {
+  border-color: #006e3c;
+}
+
+.TP2-search-button {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  color: #666;
+  transition: color 0.3s ease;
+}
+
+.TP2-search-button:hover {
+  color: #006e3c;
+}
+
+/* Country Section */
+.TP2-country-section {
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.TP2-country-list {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.TP2-country-text {
+  font-family: "Poppins";
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #4a5568;
+}
+
+.TP2-country-text:hover {
+  color: #006e3c;
+}
+
+.TP2-country-text.TP2-active {
+  color: #006e3c;
+  font-weight: 600;
+}
+
+.TP2-country-dot {
+  color: #4a5568;
+  font-size: 1rem;
+  user-select: none;
+}
+
+/* Separator */
+
+
+/* Filter Section */
+.TP2-filter-section {
+  margin-bottom: 3rem;
+  display: flex;
+  justify-content: center;
+}
+
+.TP2-filter-tabs {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.TP2-filter-tab {
+  padding: 8px 25px;
+  background: transparent;
+  border: 1px solid #d1d5db;
+  font-family: "Poppins";
+  font-size: 1rem; /* Adjusted font size */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #4a5568;
+}
+
+.TP2-filter-tab:hover {
+  border-color: #006e3c;
+  color: #006e3c;
+}
+
+.TP2-filter-tab.TP2-active {
+  background: #006e3c;
+  color: white;
+  border-color: #006e3c;
+}
+
+.TP2-package-card {
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+
+  /* Add these */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+
+.TP2-visible .TP2-package-card {
+  animation: TP2-cardFadeIn 0.8s ease-out forwards;
+}
+
+@keyframes TP2-cardFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.TP2-packages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-bottom: 4rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.TP2-package-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.TP2-card-image {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+
+
+.TP2-image-wrapper {
+  width: 100%;
+  height: 322px;
+  position: relative;
+}
+
+.TP2-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.TP2-package-card:hover .TP2-card-image img {
+  transform: scale(1.08);
+}
+.TP2-package-card:hover .TP2-card-content {
+  font-style: normal;
+   transition: font-style 0.3s ease;
+}
+
+.TP2-card-content {
+  padding: 1.5rem;
+  text-align: left;
+  background-color: #F8F9F5;
+  font-style: italic;
+  font-family: "Poppins";
+
+  /* Add these */
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.TP2-card-content > *:last-child {
+  margin-bottom: 0;
+}
+
+
+.TP2-card-title {
+  font-size: .875rem;
+  font-weight: 400;
+  color: #333333;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.TP2-card-location {
+  font-size: .875rem;
+  font-weight: 400;
+  color: #333333;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.TP2-card-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.TP2-card-price {
+  font-size: .875rem;
+  font-weight: 600;
+  color: #006E3C;
+}
+
+.TP2-card-duration {
+  font-size: .875rem;
+  color: #333333;
+  font-weight: 400;
+}
+.TP2-mobile-carousel {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.TP2-absolute-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+/* Pagination container fixed bottom-right */
+.TP2-pagination {
+    position: fixed;
+    bottom: 6%;
+    right: 20px;
+    background: transparent;
+    padding: 8px 12px;
+    /* border-radius: 8px; */
+    /* box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); */
+    z-index: 1000;
+    display: flex
+;
+    gap: 8px;
+    align-items: center;
+  }
+
+/* Pagination buttons */
+.TP2-pagination-button {
+    border: none;
+    /* background-color: #e2e8f0; */
+    color: #1a202c;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    user-select: none;
+    background: transparent;
+}
+
+.TP2-pagination-button:hover:not(:disabled) {
+  background-color: #3182ce; /* blue on hover */
+  color: white;
+}
+
+.TP2-pagination-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.TP2-pagination-active {
+  background-color: green; /* darker blue */
+  color: white;
+  pointer-events: none;
+}
+.TP2-button-container {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  opacity: 0;
+  transform: translateX(-30px);
+  animation: L-slideInLeft 1s ease-out 0.7s forwards;
+}
+.TP2-discover-btn {
+  background: transparent;
+  color: #58595A;
+  border: 2px solid #006E3C;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: G-fadeInUp 1s ease-out 0.9s forwards;
+  box-shadow: 0px 4px 4px 0px #00000026;
+  font-family: "Poppins";
+}
+
+.TP2-discover-btn:hover {
+  background: #006E3C;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.TP2-discover-btn:active {
+  transform: translateY(0);
+}
+
+
+/* Active page button style */
+
+
+
+/* ========== Responsive ========== */
+@media (min-width: 1400px) {
+  .TP2-packages-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+}
+
+@media (max-width: 1200px) {
+  .TP2-packages-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+  .TP2-image-wrapper {
+    height: 220px;
+  }
+  .TP2-visible .TP2-package-card {
+  animation: none;
+}
+}
+@media (min-width: 766px) and (max-width: 1024px) {
+  .TP2-packages {
+    padding: 4.6875rem 0;
+  }
+  .TP2-container {
+    max-width: 100%; /* same as desktop */
+    padding: 0 2.1875rem;
+  }
+   .TP2-packages-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+
+  .TP2-title {
+    font-size: 2.5rem; /* slightly smaller than desktop (3rem) */
+    text-align: left; /* stay consistent with desktop */
+  }
+
+  .TP2-image-wrapper {
+    height: 260px; /* smaller than desktop (322px) but not as small as mobile */
+  }
+
+  .TP2-card-content {
+    padding: 1.2rem;
+  }
+   .TP2-visible .TP2-package-card {
+    animation: none;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .TP2-packages-grid {
+        margin-bottom: 0;
+  }
+  .TP2-button-container {
+    margin-top: 3rem;
+  }
+  .TP2-pagination {
+    bottom: 4%;
+  }
+}
+
+
+@media (max-width: 765px) {
+  .TP2-container {
+    max-width: calc(100vw - 40px);
+    padding: 0 1rem;
+  }
+  .TP2-packages-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .TP2-title {
+    font-size: 2.2rem;
+  }
+  .TP2-image-wrapper {
+    height: 180px;
+  }
+  .TP2-card-content {
+    padding: 1rem;
+  }
+  .TP2-country-tabs,
+  .TP2-filter-tabs {
+    gap: 0.5rem;
+  }
+  .TP2-country-tab,
+  .TP2-filter-tab {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+  .TP2-packages {
+    padding: 4.35rem 0;
+  }
+    .TP2-visible .TP2-package-card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .TP2-packages-grid {
+    display: none;
+  }
+  .TP2-mobile-carousel {
+    position: relative;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: hidden;
+    margin-bottom: 3rem;
+  }
+  .TP2-mobile-card {
+    width: 100%;
+    max-width: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    padding: 0;
+    will-change: transform, opacity;
+  }
+  .TP2-card-image {
+    height: 260px;
+  }
+  .TP2-card-content {
+    padding: 1rem;
+  }
+  .TP2-image-wrapper {
+    height: 260px;
+  }
+  .TP2-card-title {
+    font-size: 1rem;
+  }
+  .TP2-card-location,
+  .TP2-card-duration {
+    font-size: 0.85rem;
+  }
+  .TP2-card-price {
+    font-size: 1rem;
+  }
+  .TP2-search-input {
+    font-size: 0.9rem;
+    padding: 10px 45px 10px 14px;
+  }
+  .TP2-country-tabs,
+  .TP2-filter-tabs {
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+  .TP2-country-tab,
+  .TP2-filter-tab {
+    font-size: 0.75rem;
+    padding: 5px 10px;
+  }
+}
+@media (min-width: 1366px) {
+
+
+  .TP2-header {
+    margin-bottom: 5vh;
+  }
+
+  .TP2-title {
+    margin-bottom: 3vh;
+  }
+
+  .TP2-search-section {
+    margin-bottom: 3vh;
+  }
+
+  .TP2-search-container {
+    max-width: 36vw;
+  }
+
+  .TP2-search-input {
+    padding: 1.5vh 3.5vw 1.5vh 1.2vw;
+  }
+
+  .TP2-search-button {
+    right: 0.6vw;
+  }
+
+  .TP2-country-section {
+    margin-bottom: 3vh;
+  }
+
+  .TP2-country-list {
+    gap: 0.8vw;
+  }
+
+  .TP2-filter-section {
+    margin-bottom: 5vh;
+  }
+
+  .TP2-filter-tabs {
+    gap: 1.5vw;
+  }
+
+  .TP2-filter-tab {
+    padding: 1.2vh 2.2vw;
+  }
+
+  .TP2-packages-grid {
+    gap: 3vw;
+    margin-bottom: 6vh;
+  }
+
+  .TP2-image-wrapper {
+    height: 40vh;
+  }
+
+  .TP2-card-content {
+    padding: 2.2vh 2vw;
+  }
+
+  .TP2-button-container {
+    gap: 3vw;
+  }
+
+  .TP2-discover-btn {
+    padding: 1.5vh 3vw;
+  }
+}
+

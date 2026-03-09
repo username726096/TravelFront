@@ -1,0 +1,238 @@
+/* Booking Popup Styles */
+.booking-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+
+.booking-popup-content {
+  background-color: #F8F9F5;
+  padding: 2rem;
+  width: 85%;
+  max-height: 90vh;   /* new */
+  overflow-y: auto;   /* new */
+  border-radius: 2px;
+  position: relative;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Header */
+.booking-popup-header {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 1.5rem;
+}
+
+/* Close button */
+.booking-popup-close {
+  display: block;
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: #333;
+  transition: color 0.2s ease;
+}
+
+.booking-popup-close:hover {
+  color: #0f5132;
+}
+
+/* Form layout - 2 columns for desktop/tablet */
+.booking-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 1.5rem;
+}
+
+.booking-form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.booking-form-group label {
+  font-size: 16px;
+  margin-bottom: 0.3rem;
+  color: #333333;
+  font-weight: 400;
+}
+
+/* Inputs and textarea */
+.booking-form-input,
+.booking-form-textarea {
+  padding: 0.6rem 0.8rem;
+  background-color: #FFFFFF;
+  border-radius: 0;
+  font-size: 0.95rem;
+  border: 1px solid #66666633;
+}
+
+.booking-form-input:focus,
+.booking-form-textarea:focus {
+  outline: none;
+  border-color: #0f5132;
+}
+
+/* Note (textarea) → full width (not inside grid) */
+.booking-form-textarea {
+  width: 100%;
+  height: 120px;
+  resize: none;
+  grid-column: 1 / -1; /* make sure it spans full width */
+}
+
+/* Submit button aligned right */
+.booking-form-buttons {
+  grid-column: 2 / 3;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.booking-form-submit {
+  background-color: transparent;
+  border: 1px solid #006E3C;
+  color: #006E3C;
+  padding: 0 1rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  height: 2rem;
+  margin-top: 2rem;
+  box-shadow: 0px 4px 4px 0px #00000026;
+  font-family: 'Poppins';
+}
+
+.booking-form-submit:hover {
+  background-color: #0f5132;
+  color: #fff;
+}
+
+/* Confirm popup */
+.confirm-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.confirm-popup-content {
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 4px;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.confirm-popup-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.confirm-yes,
+.confirm-no {
+  padding: 0.5rem 1.2rem;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.confirm-yes {
+  background-color: #0f5132;
+  color: #fff;
+}
+
+.confirm-no {
+  background-color: #ccc;
+  color: #333;
+}
+
+/* ---------------- Responsive ---------------- */
+
+/* Desktop ≥1366px */
+@media (min-width: 1366px) {
+  .booking-popup-content {
+           width: 75%;
+        height: 95%;
+    padding: 2rem;
+  }
+}
+
+/* Tablet (768px – 1365px) */
+@media (min-width: 768px) and (max-width: 1365px) {
+  .booking-popup-content {
+    width: 80%;
+    height: auto;
+    padding: 2rem;
+    border-radius: 6px;
+  }
+
+  .booking-form {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1rem;
+  }
+
+  .booking-form-input,
+  .booking-form-textarea {
+    font-size: 1rem;
+    padding: 0.7rem 1rem;
+  }
+}
+
+/* Mobile ≤767px */
+@media (max-width: 767px) {
+  .booking-popup-content {
+    width: 95%;
+    height: 100%;
+    padding: 1rem;
+    border-radius: 4px;
+  }
+
+  .booking-form {
+    grid-template-columns: 1fr; /* single column */
+    gap: 0.8rem;
+  }
+
+  .booking-form-textarea {
+    grid-column: 1 / -1; /* full width */
+    height: 100px;
+  }
+
+  .booking-form-buttons {
+    grid-column: 1 / -1;
+    justify-content: center; /* center align button */
+  }
+
+  .booking-form-submit {
+    width: 100%;
+    font-size: 1rem;
+    margin-top: 1.5rem;
+    height: 2.5rem;
+  }
+
+  .booking-popup-header {
+    font-size: 1.125rem;
+    text-align: center;
+  }
+}

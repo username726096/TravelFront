@@ -1,0 +1,86 @@
+.SH-block {
+  position: relative;
+  background-color: #EAEDE7;
+  padding: 48px 56px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.3s ease;
+}
+
+.SH-block:hover {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.10);
+}
+
+.SH-controls {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+}
+
+.SH-body {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.SH-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.SH-title {
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.SH-description {
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  color: #4a4a4a;
+  line-height: 1.75;
+  margin: 0;
+}
+
+.SH-image-wrapper {
+  flex: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 480px;
+}
+
+.SH-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+  transition: transform 0.4s ease;
+}
+
+.SH-image:hover {
+  transform: scale(1.03);
+}
+
+@media (max-width: 768px) {
+  .SH-block {
+    padding: 32px 24px;
+  }
+
+  .SH-body {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .SH-image-wrapper {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .SH-title {
+    font-size: 1.4rem;
+  }
+}

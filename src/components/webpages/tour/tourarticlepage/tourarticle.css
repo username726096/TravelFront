@@ -1,0 +1,366 @@
+/* ----------------- Main Section Styling ----------------- */
+.TAA-similar-others {
+  padding: 6.25rem 0;
+  background-color: #F8F9F5;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease-out;
+}
+
+.TAA-similar-others.TAA-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.TAA-container {
+  margin: 0 auto;
+  padding: 0 3.125rem;
+}
+
+.TAA-header {
+  margin-bottom: 3rem;
+}
+
+.TAA-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0;
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(-30px);
+  animation: TAA-slideInDown 1s ease-out 0.3s forwards;
+}
+
+.TAA-slider-section {
+  position: relative;
+  margin-bottom: 3rem;
+}
+
+.TAA-cards-container {
+  overflow: hidden;
+  user-select: none;
+  width: 100%;
+  height: 100%;
+}
+
+.TAA-cards-wrapper {
+  display: flex;
+  transition: transform 0.5s ease;
+  gap: 1.5rem;
+}
+
+.TAA-tour-card {
+  flex: 0 0 calc((100% - 4.5rem) / 4);
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.3s ease;
+}
+
+.TAA-tour-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.TAA-card-image {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.TAA-image-wrapper {
+  width: 100%;
+  height: 322px;
+  overflow: hidden;
+}
+
+.TAA-card-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.TAA-tour-card:hover .TAA-card-image img {
+  transform: scale(1.05);
+}
+
+.TAA-card-content {
+  padding: 1.5rem;
+  background-color: #EAEDE7;
+  font-style: italic;
+}
+
+
+.TAA-card-title {
+  font-size: 14px;
+  font-weight: 400;
+  color: #333333;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.3;
+  font-family: 'Poppins';
+}
+
+.TAA-card-subtitle {
+  font-size: 14px;
+  color: #333333;
+  margin: 0 0 1rem 0;
+  line-height: 1.4;
+  font-weight: 400;
+  font-family: 'Poppins';
+}
+
+.TAA-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.TAA-price {
+  font-size: 14px;
+  font-weight: 600;
+  color: #006E3C;
+}
+
+.TAA-duration {
+  
+  color: #333333;
+  font-size: 14px;
+  font-weight: 600;
+  
+  
+}
+.TAA-tour-card:hover .TAA-card-content {
+  background-color: #dfe3da; /* slightly darker to show hover */
+  transition: all 0.3s ease;
+  font-style: normal; /* remove italic on hover */
+}
+
+/* Optional: smooth text change */
+.TAA-card-content {
+  transition: background-color 0.3s ease, font-style 0.3s ease;
+}
+
+/* Controls Container - Flex layout for arrows and button */
+.TAA-controls-container {
+  display: flex;
+    /* justify-content: center; */
+    /* align-items: center; */
+    gap: 2rem;
+    margin-top: 3rem;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: TAA-fadeInUp 1s ease-out 0.9s forwards;
+    justify-content: space-between;
+}
+
+.TAA-nav-arrow {
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0.8;
+}
+
+.TAA-nav-arrow:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.TAA-nav-arrow:active {
+  transform: scale(0.95);
+}
+
+/* Discover More Button */
+.TAA-discover-btn {
+  background: transparent;
+  color: #58595a;
+  border: 2px solid #006e3c;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0px 4px 4px 0px #00000026;
+  font-family: "Poppins", sans-serif;
+}
+
+.TAA-discover-btn:hover {
+  background: #006e3c;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.TAA-discover-btn:active {
+  transform: translateY(0);
+}
+
+/* Remove the old navigation and button container styles */
+.TAA-navigation {
+  display: none;
+}
+
+.TAA-button-container {
+  display: none;
+}
+
+/* Animation triggers */
+.TAA-visible .TAA-card-0 {
+  animation: TAA-fadeInUp 0.8s ease-out 0.4s forwards;
+}
+
+.TAA-visible .TAA-card-1 {
+  animation: TAA-fadeInUp 0.8s ease-out 0.5s forwards;
+}
+
+.TAA-visible .TAA-card-2 {
+  animation: TAA-fadeInUp 0.8s ease-out 0.6s forwards;
+}
+
+.TAA-visible .TAA-card-3 {
+  animation: TAA-fadeInUp 0.8s ease-out 0.7s forwards;
+}
+
+.TAA-visible .TAA-card-4 {
+  animation: TAA-fadeInUp 0.8s ease-out 0.8s forwards;
+}
+
+.TAA-visible .TAA-card-5 {
+  animation: TAA-fadeInUp 0.8s ease-out 0.9s forwards;
+}
+
+@keyframes TAA-slideInDown {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes TAA-fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ----------------- Responsive Design ----------------- */
+
+/* Tablet: 3 cards */
+@media (min-width: 766px) and (max-width: 1024px) {
+  .TAA-cards-wrapper {
+    gap: 1rem;
+  }
+  .TAA-container {
+    padding: 0 2.1875rem;
+  }
+   .TAA-similar-others {
+    padding: 4.6875rem 0;
+  }
+
+  .TAA-title {
+    font-size: 2.5rem;
+  }
+
+  .TAA-tour-card {
+    flex: 0 0 calc((100% - 1rem) / 2);
+  }
+
+  .TAA-image-wrapper {
+    height: 180px;
+  }
+
+  .TAA-card-content {
+    padding: 1rem;
+  }
+
+  .TAA-controls-container {
+    gap: 1.5rem;
+  }
+
+  .TAA-nav-arrow{
+    display: none;
+  }
+   .TAA-controls-container {
+    justify-content: center; /* Center the button horizontally */
+  }
+  
+  .TAA-discover-btn {
+    /* optional: ensure the button does not shrink or align weirdly */
+    margin: 0 auto;
+  }
+}
+
+/* Small Tablet: 2 cards */
+@media (max-width: 765px) {
+    .TAA-cards-wrapper {
+    gap: 1rem;
+  }
+  .TAA-container {
+    padding: 0 16px;
+  }
+   .TAA-similar-others {
+    padding: 4.375rem 0;
+  }
+
+  .TAA-title {
+    font-size: 1.875rem;
+  }
+
+  .TAA-tour-card {
+    flex: 0 0 calc((100% - 1rem) / 2);
+  }
+
+  .TAA-image-wrapper {
+    height: 180px;
+  }
+
+  .TAA-card-content {
+    padding: 1rem;
+  }
+
+  .TAA-controls-container {
+    gap: 1.5rem;
+  }
+
+  .TAA-nav-arrow{
+    display: none;
+  }
+   .TAA-controls-container {
+    justify-content: center; /* Center the button horizontally */
+  }
+  
+  .TAA-discover-btn {
+    /* optional: ensure the button does not shrink or align weirdly */
+    margin: 0 auto;
+  }
+}
+
+/* Mobile: 1 card */
+@media (max-width: 480px) {
+ 
+
+
+  .TAA-tour-card {
+    flex: 0 0 calc(100% - 1rem);
+    margin: 0 0.5rem;
+  }
+
+  .TAA-image-wrapper {
+    height: 160px;
+  }
+
+
+  .TAA-duration {
+    font-size: 0.85rem;
+  }
+
+  .TAA-controls-container {
+    gap: 1rem;
+  }
+}
+

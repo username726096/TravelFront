@@ -1,0 +1,549 @@
+/* ----------------- Main Section Styling ----------------- */
+
+.L-limited-editions {
+  padding: 6.25rem 0;
+  background-color: #eaede7;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease-out;
+}
+
+.L-limited-editions.L-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.L-container {
+ 
+  max-width: calc(101.5vw - 80px);
+    margin-left: auto;
+    margin-right: 0;
+}
+
+.L-content {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: center;
+  gap: 2rem;
+}
+
+.L-text-content {
+  max-width: 455px;
+}
+
+.L-title {
+  font-size: 48px;
+  font-weight: 400;
+  color: #333333;;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateX(-30px);
+  animation: L-slideInLeft 1s ease-out 0.3s forwards;
+  text-shadow: 0px 4px 8px 0px #0000001A;
+
+}
+
+.L-description {
+  font-size: 18px;
+  color: #666666;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateX(-30px);
+  animation: L-slideInLeft 1s ease-out 0.5s forwards;
+  font-family: "Poppins", sans-serif;
+  text-shadow: 0px 4px 8px #0000001A;
+  width: 33rem;
+
+}
+
+.L-button-container {
+   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  
+  opacity: 0;
+  transform: translateX(-30px);
+  animation: L-slideInLeft 1s ease-out 0.7s forwards;
+   width: 100%;
+}
+
+.L-discover-btn {
+  background: transparent;
+  color: #58595A;
+  border: 2px solid #006E3C;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: G-fadeInUp 1s ease-out 0.9s forwards;
+  box-shadow: 0px 4px 4px 0px #00000026;
+  font-family: "Poppins";
+}
+
+.L-discover-btn:hover {
+  background: #006E3C;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.L-discover-btn:active {
+  transform: translateY(0);
+}
+
+.L-navigation {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.L-nav-arrow {
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0.8;
+}
+
+.L-nav-arrow:hover {
+  opacity: 1;
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.2));
+}
+
+.L-nav-arrow:active {
+  transform: scale(0.95);
+}
+
+.L-slider-section {
+  position: relative;
+}
+
+.L-cards-container {
+  overflow: hidden;
+  user-select: none;
+  width: 100%;
+  height: 100%;
+}
+
+.L-cards-wrapper {
+  display: flex;
+  transition: transform 0.5s ease;
+  gap: 1rem;
+}
+
+.L-tour-card {
+  flex: 0 0 calc((100% - 2rem) / 3);
+  background: white;
+  opacity: 0;
+  transform: translateY(30px);
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.L-card-image {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+.L-image-wrapper {
+  width: 100%;
+  height: 350px;
+  overflow: hidden;
+}
+
+.L-card-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.L-tour-card:hover .L-card-image img {
+  transform: scale(1.05);
+}
+
+.L-card-content {
+  padding: 1rem;
+  text-align: left;
+  font-style: italic;
+}
+
+.L-card-title {
+  font-size: 14px;
+  color: #333333;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+  font-family: "Poppins", sans-serif;
+}
+
+.L-card-pricing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.L-current-price {
+  font-size: .875rem;
+  font-weight: 700;
+  color: #059669;
+  font-family: "Poppins";
+}
+
+.L-original-price {
+  font-size: .875rem;
+  color: #333333;
+  text-decoration: line-through;
+  font-weight: 400;
+}
+/* Card hover effects */
+.L-tour-card {
+  transition: all 0.3s ease;
+}
+
+.L-tour-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Image zoom already exists — keep your existing img hover */
+.L-tour-card:hover .L-card-image img {
+  transform: scale(1.05);
+}
+
+/* Text style change on hover */
+.L-card-content {
+  font-style: italic;
+  transition: font-style 0.3s ease;
+}
+
+.L-tour-card:hover .L-card-content {
+  font-style: normal;
+}
+
+
+
+/* Animation triggers */
+.L-visible .L-card-0 {
+  animation: L-fadeInUp 0.8s ease-out 0.4s forwards;
+}
+.L-visible .L-card-1 {
+  animation: L-fadeInUp 0.8s ease-out 0.6s forwards;
+}
+.L-visible .L-card-2 {
+  animation: L-fadeInUp 0.8s ease-out 0.8s forwards;
+}
+.L-visible .L-card-3 {
+  animation: L-fadeInUp 0.8s ease-out 1s forwards;
+}
+.L-visible .L-card-4 {
+  animation: L-fadeInUp 0.8s ease-out 1.2s forwards;
+}
+.L-visible .L-card-5 {
+  animation: L-fadeInUp 0.8s ease-out 1.4s forwards;
+}
+
+@keyframes L-slideInLeft {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes L-fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ----------------- Responsive Design ----------------- */
+
+/* ----- Tablet: 2 cards (768px to 1024px) ----- */
+@media (min-width: 766px) and (max-width: 1024px) {
+  .L-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .L-limited-editions {
+    padding: 4.6875rem 0;
+  }
+    .L-title {
+    text-align: left;
+    font-size: 2.5rem;
+  }
+  .L-description {
+    text-align: left;
+    font-size: 1.0625rem;
+    width: 100%;
+  }
+
+  .L-text-content {
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .L-button-container {
+    justify-content: center;
+    margin-top: 1rem;
+  }
+
+  .L-slider-section {
+    padding: 0;
+    width: 100%;
+  }
+
+  .L-cards-container {
+    width: 100%;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+
+  .L-cards-wrapper {
+    display: flex;
+    flex-wrap: nowrap;
+    transition: transform 0.5s ease;
+    gap: 0;
+  }
+
+  .L-tour-card {
+    flex: 0 0 calc(50% - 1rem);
+    margin: 0 0.5rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    overflow: visible;
+  }
+
+  .L-card-image {
+    width: 100%;
+  }
+
+  .L-card-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .L-image-wrapper {
+    width: 100%;
+    height: 100%;
+  }
+
+  .L-card-content {
+    padding: 1rem;
+    background-color: white;
+    flex-grow: 1;
+  }
+
+  .L-navigation {
+    display: none;
+  }
+
+  /* Twin Discover Button Below Cards */
+  .L-button-container-mobile {
+    margin-top: 3rem;
+    text-align: center;
+  }
+
+  .L-button-container-mobile .L-discover-btn {
+    opacity: 1;
+    transform: translateY(0);
+    animation: none;
+     
+  }
+  .L-container {
+   
+           margin: 0 2.1875rem;
+        max-width: 100%;
+  }
+}
+
+/* ----- Mobile: 1 card (≤767px) ----- */
+@media (max-width: 765px) {
+  .L-content {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+  }
+   .L-button-container-mobile {
+    margin-top: 3rem;
+    text-align: center;
+  }
+
+  .L-button-container-mobile .L-discover-btn {
+    opacity: 1;
+    transform: translateY(0);
+    animation: none;
+     
+  }
+  
+   .L-container {
+   
+         margin: 0 1.25rem;
+        max-width: 100%;
+  }
+  
+  .L-title {
+    text-align: left;
+    font-size: 1.875rem;
+  }
+
+ .L-limited-editions {
+  padding: 4.375rem 0;
+ }
+
+  .L-text-content {
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .L-button-container {
+    justify-content: center;
+    margin-top: 1rem;
+  }
+
+  .L-slider-section {
+    margin-top: 2rem;
+    padding: 0;
+    width: 100%;
+  }
+
+  .L-cards-container {
+    width: 100%;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+
+  .L-cards-wrapper {
+    display: flex;
+    flex-wrap: nowrap;
+    transition: transform 0.5s ease;
+    gap: 0;
+  }
+
+  .L-tour-card {
+    flex: 0 0 calc(100% - 1rem);
+    margin: 0 0.5rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    overflow: visible;
+  }
+
+  .L-card-image {
+    width: 100%;
+  }
+
+  .L-card-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .L-image-wrapper {
+    width: 100%;
+    height: 100%;
+  }
+
+  .L-card-content {
+    padding: 1rem;
+    background-color: white;
+    flex-grow: 1;
+  }
+
+  .L-navigation {
+    display: none;
+  }
+
+  /* Twin Discover Button Below Cards */
+  .L-twin-button-container {
+    margin-top: 2rem;
+    text-align: center;
+  }
+
+  .L-twin-button-container .L-discover-btn {
+    opacity: 1;
+    transform: translateY(0);
+    animation: none;
+  }
+  .L-description{
+    width: 100%;
+    margin-bottom: 0;
+    font-size: 1rem;
+    text-align: left;
+  }
+      .L-content {
+        gap: 0.7rem;
+        align-items: flex-start;
+      }
+}
+/* Hide top discover button on mobile and tablet */
+@media (max-width: 1024px) {
+  .L-button-container {
+    display: none;
+  }
+   
+
+}
+
+/* Hide bottom discover button on desktop */
+@media (min-width: 1025px) {
+  .L-button-container-mobile {
+    display: none;
+  }
+}
+/* ========== Wide Screen Adjustments ========== */
+
+
+
+/* Ultra-wide screens: 1920px and up */
+@media (min-width: 1366px) {
+  .L-container {
+   
+    
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  
+
+  .L-description {
+   
+    
+        width: 32vw;
+            
+  }
+
+  .L-text-content {
+    max-width: 100%;
+  }
+  .L-content {
+    gap: 2.5rem;
+  }
+}
+
+.L-admin-controls img{
+width: 25px !important;
+height: 25px !important;
+object-fit: cover;
+}
+.L-admin-controls{
+  display: flex;
+}

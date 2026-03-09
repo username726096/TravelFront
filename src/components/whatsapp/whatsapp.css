@@ -1,0 +1,73 @@
+.Wp-button-wrapper {
+  position: fixed;
+  bottom: 2vh;
+  right: 2vw;
+  z-index: 1000;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0;
+  animation: Wp-slideInFromRight 0.4s ease forwards;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  outline: none;
+}
+
+.Wp-button-wrapper:hover {
+  transform: translateY(-50%) translateX(-1vw);
+  filter: brightness(1.1);
+}
+
+.Wp-button-image {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  width: 3vw;   /* scales with viewport width */
+  height: auto; /* maintain aspect ratio */
+}
+
+@keyframes Wp-slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(5vw);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+/* ────────────────────────────────────────── */
+/*  RESPONSIVE STYLING USING VH/VW           */
+/* ────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .Wp-button-wrapper {
+    bottom: 0vh;
+    right: 4vw;
+  }
+  .Wp-button-image {
+    width: 6vw;
+  }
+}
+
+@media (max-width: 768px) {
+  .Wp-button-wrapper {
+    bottom: 0vh;
+    right: 7vw;
+  }
+  .Wp-button-image {
+    width: 7vw;
+  }
+}
+
+@media (max-width: 480px) {
+  .Wp-button-wrapper {
+    bottom: 0vh;
+    right: 2%;
+  }
+  .Wp-button-image {
+    width: 10vw;
+  }
+}
+

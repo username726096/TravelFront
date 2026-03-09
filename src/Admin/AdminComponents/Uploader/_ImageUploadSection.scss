@@ -1,0 +1,39 @@
+.upload-images-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 1rem;
+  &--height {
+    height: 100px;
+    object-fit: cover;
+  }
+}
+.images-uploader-main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  column-gap: 0.5rem;
+}
+.images-uploader-imgbox {
+  height: 100px;
+  position: relative;
+  padding-top: 1rem;
+  &--img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+.uploader-deletebtn {
+  position: absolute;
+  top: 1.3rem;
+  right: 0.2rem;
+  cursor: pointer;
+  background: rgba(230, 7, 18, 0.886);
+  color: white;
+  padding-inline: 0.25rem;
+  padding-block: 0.1rem;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

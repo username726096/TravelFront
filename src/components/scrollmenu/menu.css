@@ -1,0 +1,723 @@
+/* Prevent accidental horizontal scrolling */
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* ────────────────────────────────────────── */
+/*  MENU BUTTON                              */
+/* ────────────────────────────────────────── */
+.L-menu-button-wrapper {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  z-index: 1000;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0;
+  animation: L-slideInFromRight 0.4s ease forwards;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  outline: none;
+}
+
+.L-menu-button-wrapper:hover {
+  transform: translateY(-50%) translateX(-5px);
+  filter: brightness(1.1);
+}
+
+.L-menu-button-wrapper:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+.L-menu-button-image {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  width: 1.875rem;
+  /* width: 48px;  height: 48px; */
+}
+
+@keyframes L-slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+/* ────────────────────────────────────────── */
+/*  OVERLAY                                  */
+/* ────────────────────────────────────────── */
+.L-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 9998;
+  opacity: 0;
+  animation: L-fadeIn 0.3s ease forwards;
+  cursor: pointer;
+}
+
+@keyframes L-fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ────────────────────────────────────────── */
+/*  SIDEBAR MENU                             */
+/* ────────────────────────────────────────── */
+.L-sidebar-menu {
+  position: fixed;
+  inset: 0;
+  background-image: url("/menubackground.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow: hidden;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: none;
+  box-sizing: border-box;
+  height: 100vh;
+  height: 100dvh;
+  padding: 0;
+}
+
+.L-sidebar-menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: -1;
+}
+
+.L-sidebar-menu.L-menu-open {
+  transform: translateX(0);
+}
+
+/* Prevent body scroll when menu is open */
+.L-no-scroll {
+  overflow: hidden !important;
+  position: fixed !important;
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  left: 0 !important;
+  /* top will be set dynamically via JavaScript */
+}
+
+/* ────────────────────────────────────────── */
+/*  SCROLLABLE CONTAINER                     */
+/* ────────────────────────────────────────── */
+.L-sidebar-scrollable {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  overscroll-behavior-y: contain;
+  padding: 2rem;
+  padding-right: calc(2rem + 8px);
+  margin-right: -8px;
+  height: 0;
+  min-height: 0;
+  position: relative;
+  touch-action: pan-y;
+}
+
+/* Custom scrollbar for webkit browsers */
+.L-sidebar-scrollable::-webkit-scrollbar {
+  width: 8px;
+}
+
+.L-sidebar-scrollable::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.L-sidebar-scrollable::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.L-sidebar-scrollable::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* For Firefox */
+.L-sidebar-scrollable {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.4) rgba(255, 255, 255, 0.1);
+}
+
+/* ────────────────────────────────────────── */
+/*  HEADER                                   */
+/* ────────────────────────────────────────── */
+.L-sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.L-sidebar-logo {
+  display: flex;
+  align-items: center;
+}
+
+.L-logo-icon {
+  height: auto;
+  width: 179.75px;
+  max-width: 50vw;
+  margin-left: 35px;
+}
+
+.L-close-btn {
+      background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    /* padding: 0.5rem; */
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    font-size: 4rem;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 300;
+    /* padding-right: 60px; */
+    margin-right: 1.5rem;
+}
+
+.L-close-btn:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+/* ────────────────────────────────────────── */
+/*  MAIN CONTENT GRID                        */
+/* ────────────────────────────────────────── */
+.L-sidebar-content {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr 1px 1fr;
+  gap: 3rem;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+  min-height: fit-content;
+  padding-bottom: 2rem;
+}
+
+.L-vertical-divider {
+  width: 1px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.4);
+  justify-self: center;
+}
+
+/* ────────────────────────────────────────── */
+/*  NAVIGATION                               */
+/* ────────────────────────────────────────── */
+.L-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+  left: 35px;
+}
+
+.L-nav-highlighted {
+  color: #10b981 !important;
+  font-weight: 600;
+}
+
+.L-nav-link {
+  
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 1.875rem;
+  transition: all 0.2s ease;
+  padding: 0.5rem 0;
+}
+.L-nav-link:hover {
+  color: #10b981;
+  transform: translateX(5px);
+}
+
+
+/* Push the icon to the right edge */
+.L-dropdown-icon {
+ 
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Rotate the IMAGE (not the span) so hover transforms on the span don’t clash */
+.L-arrow-button-image {
+  width: 16px;           /* tweak to taste */
+  height: 16px;
+  transition: transform 0.25s ease;
+  transform-origin: center;
+}
+
+/* Your source icon is a DOWN arrow: keep it as-is when inactive */
+.L-rotate-down .L-arrow-button-image {
+  transform: rotate(0deg);
+}
+
+/* When active, rotate to point RIGHT (down -> right is -90deg) */
+.L-rotate-right .L-arrow-button-image {
+  transform: rotate(-90deg);
+}
+
+/* IMPORTANT: remove/override this so it doesn't cancel rotation */
+.L-nav-link:hover .L-dropdown-icon {
+  transform: none;  /* or delete this rule entirely */
+}
+
+
+/* ────────────────────────────────────────── */
+/*  ADDITIONAL LINKS                         */
+/* ────────────────────────────────────────── */
+.L-sidebar-additional {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  text-align: center;
+  position: relative;
+}
+
+.L-additional-link {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 1.875rem;
+  font-weight: 400;
+  transition: all 0.2s ease;
+  padding: 0.5rem 0;
+}
+
+.L-additional-link:hover {
+  color: #10b981;
+  transform: translateX(5px);
+}
+
+/* ────────────────────────────────────────── */
+/*  OFFICE INFO                              */
+/* ────────────────────────────────────────── */
+.L-office-title {
+  font-size: 1.875rem;
+  font-weight: 400;
+  margin-bottom: 2rem;
+  color: #FFFFFF;
+  position: relative;
+  left: 20px;
+}
+
+.L-office-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+  left: 20px;
+}
+
+.L-office-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: white;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.L-office-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* ────────────────────────────────────────── */
+/*  SOCIAL                                   */
+/* ────────────────────────────────────────── */
+.L-social-section {
+  display: flex;
+    gap: 1.5rem;
+
+    position: relative;
+    z-index: 1;
+    bottom: 7.5rem;
+   
+    margin-top: 3rem;
+    left: 71%;
+}
+
+
+.L-social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.L-social-link:hover {
+  transform: translateY(-3px);
+}
+
+.L-social-icon {
+  width: 32px;
+  height: 32px;
+}
+/* ────────────────────────────────────────── */
+/*  RESPONSIVE                               */
+/* ────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  
+  .L-submenu-below .L-additional-link::before {
+    content: "— ";
+    margin-right: 0.25rem;
+  }
+  .L-sidebar-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-bottom: 3rem;
+    min-height: fit-content;
+  }
+   .L-social-icon {
+    width: 25px;
+    height: 25px;
+  }
+  .L-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;  /* <-- spread text and arrow */
+  width: 100%;                     /* <-- take full row */
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 1.875rem;
+  transition: all 0.2s ease;
+  padding: 0.5rem 0;
+}
+.L-dropdown-icon {
+  margin-left: auto;   /* ensures arrow stays aligned right */
+  display: flex;
+  align-items: center;
+}
+
+  .L-vertical-divider {
+    display: none;
+  }
+
+  .L-sidebar-nav,
+  .L-sidebar-additional{
+    left: 0;
+    text-align: left;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+   .L-office-info {
+     left: 0;
+    text-align: left;
+    align-items: flex-start;
+    gap: 1rem;
+
+   }
+
+  .L-social-section {
+    justify-content: left;
+    bottom: 0;
+    right: 0;
+    margin-top: 4rem;
+    left: 0;
+  }
+
+  .L-logo-icon {
+    width: 140px;
+    margin-left: 0;
+  }
+
+  .L-close-btn {
+    padding-right: 0;
+    height: 2rem;
+  }
+
+  .L-sidebar-scrollable {
+    padding: 1rem;
+  }
+
+  .L-sidebar-scrollable::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  .L-office-section {
+    margin-top: 1.5rem;
+    text-align: left;
+  }
+
+  .L-office-title {
+    left: 0;
+    margin-bottom: 1rem;
+  }
+
+  .L-sidebar-additional {
+    margin-top: 1rem;
+    gap: 0.5rem;
+  }
+
+  .L-sidebar-nav {
+    gap: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;   /* center horizontally */
+    position: relative;
+    left: 0;
+    width: 100%;
+    text-align: left;
+  }
+
+  .L-nav-link {
+
+
+    display: flex;
+    justify-content: center;  /* center text + arrow */
+    align-items: center;
+    gap: 5px;                /* spacing between text & arrow */
+    width: auto;              /* shrink to fit */
+    padding: 0.5rem 0;
+    text-align: center;
+  }
+
+  .L-dropdown-icon {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .L-sidebar-menu {
+    padding: 1.5rem;
+  }
+  .L-social-icon {
+    width: 20px;
+    height: 20px;
+  }
+ .L-additional-link {
+        font-size: 0.9rem;
+      }
+
+  .L-menu-button-wrapper {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .L-nav-link,
+  .L-additional-link {
+    font-size: 1.25rem;
+  }
+
+  .L-office-title {
+    font-size: 1.125rem;
+  }
+
+  .L-office-item {
+    font-size: .9rem;
+  }
+
+  .L-sidebar-content {
+    gap: 1rem;
+    padding-bottom: 2rem;
+    min-height: fit-content;
+  }
+
+  .L-social-section {
+    margin-top: 0rem;
+    gap: 3rem;
+    left: 0;
+  }
+  .L-social-link {
+    width: 0;
+  }
+
+  .L-sidebar-scrollable {
+    padding: 1rem;
+  }
+
+  .L-sidebar-scrollable::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .L-menu-button-image {
+    width: 2.5rem;
+  }
+      .L-close-btn {
+        margin-right: 0;
+      }
+  .L-office-icon {
+  
+    height: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .L-sidebar-menu {
+    padding: 1rem;
+  }
+
+  .L-sidebar-header {
+    margin-bottom: 2rem;
+    justify-content: space-between;
+  }
+
+  .L-nav-link {
+    font-size: 1.125rem;
+    padding: 0.75rem 0;
+    justify-content: flex-start;
+  }
+  .L-additional-link {
+    font-size: 1rem;
+  }
+
+ 
+
+  .L-social-section {
+    gap: 1.75rem;
+    left: 0;
+   
+    right: 0;
+  }
+
+  .L-social-link {
+    width: 20px;
+    height: 40px;
+  }
+
+  .L-social-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (min-width: 2560px) {
+  .L-social-section {
+    right: 30.5rem;
+  }
+}
+
+/* Hide the middle column (submenu) on mobile/tablet */
+@media (max-width: 1024px) {
+  .L-sidebar-additional {
+    display: none !important;
+  }
+     /* keep default (downwards) explicit */
+  
+
+  /* React adds L-rotate-right when the item is opened.
+     On mobile override that to rotate the arrow UP (180deg). */
+  .L-rotate-right .L-arrow-button-image {
+    transform: rotate(180deg);
+  }
+
+  /* Accordion container below each nav item */
+  .L-submenu-below {
+    max-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;     /* center horizontally */
+    text-align: left;      /* center text */
+    /* gap: 0.5rem; */
+    margin-left: 0;
+    transition: max-height 0.3s ease;
+    padding: 0;
+    
+  }
+
+  /* Submenu links start hidden */
+  .L-submenu-below .L-additional-link {
+    font-size: 1.0625rem; /* same size as nav on mobile */
+    padding: 0.25rem 0;
+    opacity: 0;
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+    width: auto;
+    text-align: center;
+  }
+
+  /* When active */
+  .L-submenu-below.L-submenu-open {
+    max-height: 500px; /* enough space for submenu items */
+  }
+
+  .L-submenu-below.L-submenu-open .L-additional-link {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 768px) {
+  .L-submenu-below .L-additional-link {
+    font-size: .9rem; /* same size as nav on mobile */
+  }
+      .L-submenu-below {
+        gap: 1rem;
+      }
+}
+
+/* On desktop, hide the accordion submenu completely */
+@media (min-width: 1025px) {
+  .L-submenu-below {
+    display: none !important;
+  }
+}
+@media (hover: none) {
+  .L-nav-link:hover {
+    color: inherit;   /* disable hover color */
+    transform: none;  /* disable hover shift */
+  }
+}
+
+
+.L-additional-link{
+  cursor: pointer;
+}
+.L-nav-link {
+  cursor: pointer;
+}
+.dropdown-item{
+  cursor: pointer;
+}
+.F-social-link{
+  cursor: pointer;
+z-index: 99999;
+}
+.F-nav-list{
+  cursor: pointer;
+
+}
+.navbar-link{
+  cursor: pointer;
+
+}

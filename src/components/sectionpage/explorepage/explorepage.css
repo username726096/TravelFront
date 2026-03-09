@@ -1,0 +1,446 @@
+.EX-explore {
+  padding: 6.25rem 0;
+  background-color: #F8F9F5;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease-out;
+
+
+}
+
+.EX-explore.EX-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.EX-container {
+  max-width: calc(100vw - 100px);
+  margin: 0 3.3rem;
+  /* padding: 0 1rem; */
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+/* Top Section - 3 images spanning full width */
+.EX-top-section {
+  width: 100%;
+}
+
+.EX-top-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+}
+
+/* Middle Section - Text on left + 2 images on right */
+.EX-middle-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 0rem;
+}
+
+.EX-text-section {
+  max-width: 500px;
+}
+
+.EX-title {
+      font-size: 48px;
+    font-weight: 400;
+    color: #333333;
+    margin-bottom: 2rem;
+    line-height: 1.2;
+    opacity: 0;
+    transform: translateX(-30px);
+    animation: EX-slideInLeft 1s ease-out 0.3s forwards;
+    width: 605px;
+    text-shadow: 0px 4px 8px rgba(0, 0, 0, 0.102);
+
+}
+
+.EX-description {
+      font-size: 18px;
+    color: #666666;
+    line-height: 1.7rem;
+    opacity: 0;
+    transform: translateX(-30px);
+    animation: EX-slideInLeft 1s ease-out 0.5s forwards;
+    width: 596px;
+    font-family: "Poppins";
+    font-weight: 400;
+  }
+
+@keyframes EX-slideInLeft {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.EX-middle-images {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem;
+}
+
+/* Bottom Section - 3 optional images (completely hidden when not used) */
+.EX-bottom-section {
+  width: 100%;
+}
+
+.EX-bottom-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+/* Image Card Styles */
+.EX-image-card {
+  position: relative;
+  overflow: hidden;
+  
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  cursor: pointer;
+}
+
+/* Staggered card animations */
+.EX-visible .EX-card-0 {
+  animation: EX-cardFadeIn 0.8s ease-out 0.4s forwards;
+}
+.EX-visible .EX-card-1 {
+  animation: EX-cardFadeIn 0.8s ease-out 0.5s forwards;
+}
+.EX-visible .EX-card-2 {
+  animation: EX-cardFadeIn 0.8s ease-out 0.6s forwards;
+}
+.EX-visible .EX-card-3 {
+  animation: EX-cardFadeIn 0.8s ease-out 0.7s forwards;
+}
+.EX-visible .EX-card-4 {
+  animation: EX-cardFadeIn 0.8s ease-out 0.8s forwards;
+}
+.EX-visible .EX-card-5 {
+  animation: EX-cardFadeIn 0.8s ease-out 0.9s forwards;
+}
+.EX-visible .EX-card-6 {
+  animation: EX-cardFadeIn 0.8s ease-out 1s forwards;
+}
+.EX-visible .EX-card-7 {
+  animation: EX-cardFadeIn 0.8s ease-out 1.1s forwards;
+}
+
+@keyframes EX-cardFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.EX-image-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Image Container - This is where you set your desired height */
+.EX-image-container {
+  position: relative;
+  width: 100%;
+  height: 400px; /* You can change this height as needed */
+  overflow: hidden;
+  
+}
+
+/* Image Wrapper - Handles the image fitting */
+.EX-image-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0f0f0; /* Optional: background color while image loads */
+}
+
+.EX-image-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Change to 'contain' if you don't want any cropping */
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Update the hover effect */
+.EX-image-card:hover img {
+  transform: scale(1.08);
+}
+
+/* Update overlay positioning */
+.EX-image-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  padding: 2rem 1.5rem 1.5rem;
+  display: flex;
+  align-items: flex-end;
+  z-index: 2;
+}
+
+/* Assuming the parent container has position: relative */
+
+.EX-image-title {
+  position: absolute;      /* position absolute to place relative to parent */
+  bottom: 0;               /* bottom aligned */
+  left: 50%;               /* move to horizontal center */
+  transform: translateX(-50%); /* center exactly by shifting left by half width */
+  
+  display: inline-block; 
+  font-family: "Poppins", sans-serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 36px;
+  color: white;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  transition: transform 0.4s ease, font-style 0.4s ease;
+  margin-bottom: 1rem;
+}
+
+
+.EX-image-card:hover .EX-image-title {
+  font-style: normal;
+}
+
+
+/* Responsive Design */
+/* ...[existing styles above remain unchanged]... */
+@media (min-width: 766px) and (max-width: 1024px) {
+  /* Hide desktop layout rows entirely */
+  .EX-top-row,
+  .EX-middle-images,
+  .EX-bottom-row {
+    display: none !important;
+  }
+
+  .EX-container {
+    max-width: 100%;
+    padding: 0 2.1875rem;
+    margin: 0;
+  }
+
+  .EX-explore {
+    padding-top: 4.6875rem ;
+    padding-bottom: 3.5rem;
+  }
+
+  /* Show only carousel on tablet */
+  .EX-carousel-wrapper {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .EX-carousel-card {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Image container & wrapper */
+  .EX-image-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    height: 400px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+  }
+
+  .EX-image-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end; /* ensures bottom alignment */
+    justify-content: center;
+    background-color: #f0f0f0;
+  }
+
+  /* Image itself - bottom-focused crop + zoom origin */
+  .EX-image-wrapper img,
+  .EX-image-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;      /* bottom gets priority */
+    transform-origin: top;     /* zoom starts from bottom */
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  /* Hover zoom effect */
+  .EX-image-card:hover img {
+    transform: scale(1.08);
+  }
+
+  /* Overlay */
+  .EX-image-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
+    padding: 1rem;
+    text-align: center;
+  }
+
+  /* Middle section text adjustments */
+  .EX-middle-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 0 1rem;
+    text-align: center;
+  }
+
+  .EX-text-section {
+    max-width: 100%;
+  }
+
+  .EX-title {
+    margin-bottom: 1rem;
+    text-align: left;
+    width: 100%;
+    font-size: 2.1875rem;
+  }
+
+  .EX-description {
+    width: 100%;
+    text-align: left;
+    font-size: 1.0625rem;
+  }
+}
+
+/* Large screens adjustments */
+@media (min-width: 1366px) {
+  .EX-title {
+    width: 50vw;
+  }
+
+  .EX-description {
+    width: 46vw;
+  }
+}
+
+/* --- ✅ MOBILE/TABLET SCROLL STYLES --- */
+@media (max-width: 765px) {
+  /* Hide desktop layout rows entirely */
+  .EX-top-row,
+  .EX-middle-images,
+  .EX-bottom-row {
+    display: none !important;
+  }
+  .EX-container {
+    max-width: 100%;
+margin: 0 1.25rem;
+  }
+  .EX-explore {
+    padding: 4.375rem 0;
+  }
+
+  /* Show only carousel on mobile */
+  .EX-carousel-wrapper {
+    display: block; /* Ensure it shows */
+    width: 100%;
+    overflow: hidden;
+    margin-top: 2rem;  /* Add spacing ABOVE the card instead */
+    margin-bottom: 0;  /* Remove extra spacing below */
+    
+  }
+
+  .EX-carousel-card {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    
+  }
+
+  .EX-image-container {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    
+  }
+
+  .EX-image-wrapper {
+    width: 100%;
+    height: 100%;
+
+  }
+
+  .EX-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .EX-image-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
+    padding: 1rem;
+    text-align: center;
+    
+  }
+
+ 
+
+  .EX-middle-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 0 1rem;
+    text-align: center;
+  }
+
+  .EX-text-section {
+    max-width: 100%;
+  }
+
+  .EX-title {
+ 
+    margin-bottom: 1rem;
+    text-align: left;
+    width: 100%;
+    font-size: 1.875rem;
+  }
+
+  .EX-description {
+    
+    width: 100%;
+    text-align: left;
+    font-size: 1rem;
+  }
+}
+@media (min-width: 1366px) {
+  .EX-title {
+    
+        width: 50vw;
+        
+}
+.EX-description {
+          
+        width: 46vw;
+        
+}
+}
+

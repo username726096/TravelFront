@@ -1,0 +1,46 @@
+.textarea {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  &-label {
+    font-size: 0.9rem;
+    color: #000;
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+  &-input {
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    width: calc(100% - 2rem);
+    min-height: 10rem;
+    padding: 0.75rem 0.75rem;
+    outline: 1px solid black;
+    border: none;
+    border-radius: calc(10px / 2);
+    resize: vertical;
+    @media screen and (max-width: 780px) {
+      font-size: 0.9rem;
+      width: calc(100% - 1rem);
+      padding: 0.4rem 0.25rem;
+      border-radius: calc(0.15rem);
+    }
+    &:focus {
+      outline: 1px solid #b1a998;
+    }
+  }
+  &-error {
+    outline: 1px solid rgb(212, 8, 8);
+    &--text {
+      color: rgba(212, 8, 8, 0.8);
+      font-size: 1rem;
+      text-transform: capitalize;
+    }
+  }
+}
+.jodit-react-container {
+  width: calc(100% - 0.2rem) !important;
+}

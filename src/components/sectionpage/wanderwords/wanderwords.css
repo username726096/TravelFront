@@ -1,0 +1,319 @@
+.WW-wanderwords {
+  padding: 6.25rem 0;
+  background-color: #EAEDE7;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease-out;
+}
+
+.WW-wanderwords.WW-visible {
+  opacity: 1;
+  transform: translateY(0);
+  background-color: #eaede7;
+}
+
+.WW-container {
+  max-width: calc(100vw - 80px);
+  margin: 0 auto;
+padding: 0 0.45rem;
+  
+}
+
+/* Header Section */
+.WW-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.WW-title {
+  font-size: 48px;
+  font-weight: 400;
+  color: #333333;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: WW-fadeInUp 1s ease-out 0.3s forwards;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.WW-description {
+  font-size: 18px;
+  font-weight: 400;
+  color: #666666;
+  line-height: 1.6;
+  max-width: 1000px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: WW-fadeInUp 1s ease-out 0.5s forwards;
+  font-family: 'Poppins';
+}
+
+@keyframes WW-fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Carousel Section */
+.WW-carousel-section {
+  margin-bottom: 3rem;
+}
+
+.WW-carousel-container {
+  overflow: hidden;
+  user-select: none;
+  scroll-behavior: smooth;
+}
+
+.WW-carousel-wrapper {
+  display: flex;
+  flex-wrap: nowrap;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  gap: 1.5rem;
+  will-change: transform;
+}
+
+/* Default desktop: 3 cards */
+.WW-article-card {
+  flex: 0 0 calc((100% - 3rem) / 3);
+  background: white;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+}
+
+/* Staggered card animations */
+.WW-visible .WW-card-0 {
+  animation: WW-cardFadeIn 0.8s ease-out 0.4s forwards;
+}
+.WW-visible .WW-card-1 {
+  animation: WW-cardFadeIn 0.8s ease-out 0.5s forwards;
+}
+.WW-visible .WW-card-2 {
+  animation: WW-cardFadeIn 0.8s ease-out 0.6s forwards;
+}
+.WW-visible .WW-card-3 {
+  animation: WW-cardFadeIn 0.8s ease-out 0.7s forwards;
+}
+.WW-visible .WW-card-4 {
+  animation: WW-cardFadeIn 0.8s ease-out 0.8s forwards;
+}
+.WW-visible .WW-card-5 {
+  animation: WW-cardFadeIn 0.8s ease-out 0.9s forwards;
+}
+
+@keyframes WW-cardFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.WW-article-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.WW-image-container {
+  position: relative;
+  width: 100%;
+  height: 272.94px;
+  overflow: hidden;
+}
+
+.WW-image-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.WW-article-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.WW-article-card:hover img {
+  transform: scale(1.08);
+}
+
+.WW-card-content {
+  background: white;
+  padding: 1.5rem;
+}
+
+.WW-article-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-size: 14px;
+  color: #666666;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.WW-date-info,
+.WW-author-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.WW-date,
+.WW-author {
+  position: relative;
+  top: 3px;
+}
+
+.WW-calendar-icon,
+.WW-user-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.WW-calender,
+.WW-person {
+  width: 100%;
+  height: auto;
+}
+
+.WW-article-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #58595A;
+  line-height: 1.4;
+  margin: 0;
+  font-style: italic;
+}
+
+/* Navigation Section */
+.WW-navigation-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: WW-fadeInUp 1s ease-out 0.7s forwards;
+}
+
+.WW-nav-arrow {
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  object-fit: contain;
+}
+
+.WW-nav-arrow:hover {
+  transform: scale(1.1);
+}
+
+.WW-nav-arrow:active {
+  transform: scale(0.95);
+}
+
+.WW-discover-btn {
+  background: transparent;
+  color: #58595A;
+  border: 2px solid #006E3C;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: WW-fadeInUp 1s ease-out 0.9s forwards;
+  box-shadow: 0px 4px 4px 0px #00000026;
+}
+
+.WW-discover-btn:hover {
+  background: #006E3C;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.WW-discover-btn:active {
+  transform: translateY(0);
+}
+.WW-article-card:hover .WW-article-title,
+.WW-article-card:hover .WW-article-meta {
+  font-style: normal;
+}
+
+/* Responsive Design */
+@media (min-width: 766px) and (max-width: 1024px) {
+  .WW-article-card {
+    flex: 0 0 calc((100% - 2rem) / 2);
+  }
+  .WW-image-container {
+    height: 250px;
+  }
+  .WW-wanderwords {
+    padding: 4.625rem 0;
+  }
+    .WW-title {
+    font-size: 2.1875rem;
+    text-align: left;
+  }
+  .WW-description {
+    font-size: 1.0625rem;
+    text-align: left;
+  }
+  .WW-container {
+    max-width: 100%;
+    margin: 0 ;
+    padding: 0 2.1875rem;
+ 
+}
+.WW-nav-arrow{
+  display: none;
+}
+    .WW-navigation-section {
+        flex-direction: column;
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 765px) {
+  .WW-container {
+    max-width: calc(100vw - 40px);
+    padding: 0;
+  }
+  .WW-title {
+    font-size: 1.875rem;
+    text-align: left;
+  }
+  .WW-description {
+    font-size: 1rem;
+    text-align: left;
+  }
+  
+  .WW-article-card {
+    flex: 0 0 100%;
+  }
+  .WW-carousel-wrapper {
+    gap: 1rem;
+  }
+  .WW-navigation-section {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .WW-nav-arrow {
+    display: none;
+  }
+  .WW-image-container {
+    height: 200px;
+  }
+}
+

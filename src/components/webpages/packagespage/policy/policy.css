@@ -1,0 +1,260 @@
+.PS1-section {
+  padding: 6.25rem 0;
+  background-color: #EAEDE7;
+}
+
+.PS1-container {
+  margin: 0 auto;
+  padding: 0 3.125rem;
+}
+
+.PS1-header {
+  text-align: left;
+  margin-bottom: 60px;
+}
+
+.PS1-title {
+  font-size: 48px;
+  font-weight: 400;
+  color: #333333;
+  margin: 0;
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.PS1-header.PS1-visible .PS1-title {
+  animation: fadeUp 0.8s ease-out 0.2s forwards;
+}
+
+.PS1-price-section,
+.PS1-children-section,
+.PS1-terms-section {
+  
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+.PS1-price-section.PS1-visible,
+.PS1-children-section.PS1-visible,
+.PS1-terms-section.PS1-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.PS1-content-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+  margin-bottom: 3rem;
+}
+
+.PS1-content-wrapper.PS1-reverse {
+  grid-template-columns: 1fr 1fr;
+}
+
+.PS1-text-content {
+  padding: 25% 0;
+}
+
+.PS1-section-title {
+  font-size: 28px;
+  font-weight: 400;
+  color: #333333;
+  margin-bottom: 25px;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.PS1-price-section.PS1-visible .PS1-section-title,
+.PS1-children-section.PS1-visible .PS1-section-title,
+.PS1-terms-section.PS1-visible .PS1-section-title {
+  animation: fadeUp 0.8s ease-out 0.25s forwards;
+}
+
+.PS1-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: 'Poppins';
+}
+
+.PS1-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Stagger animation for Price Included items */
+.PS1-price-section.PS1-visible .PS1-item-price-0 { animation: fadeUp 0.8s ease-out 0.3s forwards; }
+.PS1-price-section.PS1-visible .PS1-item-price-1 { animation: fadeUp 0.8s ease-out 0.45s forwards; }
+.PS1-price-section.PS1-visible .PS1-item-price-2 { animation: fadeUp 0.8s ease-out 0.6s forwards; }
+.PS1-price-section.PS1-visible .PS1-item-price-3 { animation: fadeUp 0.8s ease-out 0.75s forwards; }
+.PS1-price-section.PS1-visible .PS1-item-price-4 { animation: fadeUp 0.8s ease-out 0.9s forwards; }
+.PS1-price-section.PS1-visible .PS1-item-price-5 { animation: fadeUp 0.8s ease-out 1.05s forwards; }
+.PS1-price-section.PS1-visible .PS1-item-price-6 { animation: fadeUp 0.8s ease-out 1.2s forwards; }
+
+/* Stagger animation for Children items */
+.PS1-children-section.PS1-visible .PS1-item-child-0 { animation: fadeUp 0.8s ease-out 0.3s forwards; }
+.PS1-children-section.PS1-visible .PS1-item-child-1 { animation: fadeUp 0.8s ease-out 0.45s forwards; }
+.PS1-children-section.PS1-visible .PS1-item-child-2 { animation: fadeUp 0.8s ease-out 0.6s forwards; }
+
+/* Check icon */
+.PS1-check-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+}
+
+.PS1-check-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.PS1-list-content {
+  flex: 1;
+}
+
+.PS1-list-title {
+  font-weight: 600;
+  color: #333333;
+  margin-right: 8px;
+}
+
+.PS1-list-description {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333333;
+}
+
+/* Images */
+.PS1-image-container {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  width: 601.25px;
+  height: 529.75px;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.PS1-price-section.PS1-visible .PS1-image-container,
+.PS1-children-section.PS1-visible .PS1-image-container {
+  animation: fadeUp 0.8s ease-out 0.4s forwards;
+}
+
+.PS1-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Terms section */
+.PS1-terms-section {
+  margin-top: 40px;
+}
+
+.PS1-terms-section.PS1-visible {
+  animation: fadeUp 0.8s ease-out 0.4s forwards;
+}
+
+.PS1-terms-text {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #333333;
+  margin: 0;
+  text-align: justify;
+  font-family: 'Poppins';
+  font-weight: 400;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet Responsiveness */
+@media (min-width: 766px) and (max-width: 1024px) {
+  
+  .PS1-section { padding: 4.6875rem 0; }
+  .PS1-container { padding: 0 2.1875rem; }
+  .PS1-content-wrapper,
+  .PS1-content-wrapper.PS1-reverse { grid-template-columns: 1fr; gap: 30px; }
+  .PS1-image-container { width: 100%;  height: 440px; margin: 0 auto; }
+}
+.PS1-header {
+  margin-bottom: 0;
+}
+.PS1-title { font-size: 2.5rem;}
+
+.PS1-list-content {font-size: 1.0625rem;}
+.PS1-terms-text {font-size: 1.0625rem;}
+
+/* Mobile Responsiveness */
+@media (max-width: 765px) {
+  .PS1-section { padding: 3.475rem 0; }
+  .PS1-container { padding: 0 16px; }
+  .PS1-content-wrapper,
+  .PS1-content-wrapper.PS1-reverse { grid-template-columns: 1fr; gap: 30px; }
+ .PS1-image-container { width: 100%; max-width: 500px; height: 250px; margin: 0 auto; }
+  .PS1-text-content {
+ padding: 0; 
+}
+.PS1-title {
+ font-size: 1.875rem;
+}
+.PS1-section-title {
+  font-size: 1.125rem;
+}
+.PS1-terms-text {
+  font-size: 1rem;
+}
+}
+
+
+@media (max-width: 480px) {
+  .PS1-content-wrapper { gap: 20px; }
+  .PS1-image-container { height: 200px; }
+}
+@media (min-width: 1366px) {
+  /* Section padding scales with viewport */
+ 
+
+  /* Grid adapts for large screens */
+  .PS1-content-wrapper {
+    grid-template-columns: 1fr 45vw;
+    gap: 4vw;
+    
+  }
+
+  /* Reverse layout */
+  .PS1-content-wrapper.PS1-reverse {
+    grid-template-columns: 50vw 1fr;
+    gap: 4vw;
+  }
+
+  /* Image container scales proportionally */
+  .PS1-image-container {
+    width: 100%;
+    height: 100%;
+     /* Prevents over-stretching vertically */
+  }
+
+  /* Image fills its container */
+  .PS1-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  
+}
+

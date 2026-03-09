@@ -1,0 +1,372 @@
+/* ----------------- Main Section Styling ----------------- */
+.ACT-similar-others {
+  padding: 6.25rem 0;
+  background-color: #F8F9F5;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease-out;
+}
+
+.ACT-similar-others.ACT-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ACT-container {
+  margin: 0 auto;
+  padding: 0 3.125rem;
+}
+
+.ACT-header {
+  margin-bottom: 3rem;
+}
+
+.ACT-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0;
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(-30px);
+  animation: ACT-slideInDown 1s ease-out 0.3s forwards;
+}
+
+.ACT-slider-section {
+  position: relative;
+  margin-bottom: 3rem;
+}
+
+.ACT-cards-container {
+  overflow: hidden;
+  user-select: none;
+  width: 100%;
+  height: 100%;
+}
+
+.ACT-cards-wrapper {
+  display: flex;
+  transition: transform 0.5s ease;
+  gap: 1.5rem;
+}
+
+.ACT-tour-card {
+  flex: 0 0 calc((100% - 4.5rem) / 4);
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.3s ease;
+}
+
+.ACT-tour-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.ACT-card-image {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.ACT-image-wrapper {
+  width: 100%;
+  height: 322px;
+  overflow: hidden;
+}
+
+.ACT-card-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.ACT-tour-card:hover .ACT-card-image img {
+  transform: scale(1.05);
+}
+
+.ACT-card-content {
+  padding: 1.5rem;
+  background-color: #EAEDE7;
+  font-style: italic;
+}
+
+
+.ACT-card-title {
+  font-size: 14px;
+  font-weight: 400;
+  color: #333333;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.3;
+  font-family: 'Poppins';
+}
+
+.ACT-card-subtitle {
+  font-size: 14px;
+  color: #333333;
+  margin: 0 0 1rem 0;
+  line-height: 1.4;
+  font-weight: 400;
+  font-family: 'Poppins';
+}
+
+.ACT-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ACT-price {
+  font-size: 14px;
+  font-weight: 600;
+  color: #006E3C;
+}
+
+.ACT-duration {
+  
+  color: #333333;
+  font-size: 14px;
+  font-weight: 600;
+  
+  
+}
+.ACT-tour-card:hover .ACT-card-content {
+  background-color: #dfe3da; /* slightly darker to show hover */
+  transition: all 0.3s ease;
+  font-style: normal; /* remove italic on hover */
+}
+
+/* Optional: smooth text change */
+.ACT-card-content {
+  transition: background-color 0.3s ease, font-style 0.3s ease;
+}
+
+/* Controls Container - Flex layout for arrows and button */
+.ACT-controls-container {
+  display: flex;
+    /* justify-content: center; */
+    /* align-items: center; */
+    gap: 2rem;
+    margin-top: 3rem;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: ACT-fadeInUp 1s ease-out 0.9s forwards;
+    justify-content: space-between;
+}
+
+.ACT-nav-arrow {
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0.8;
+}
+
+.ACT-nav-arrow:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.ACT-nav-arrow:active {
+  transform: scale(0.95);
+}
+
+/* Discover More Button */
+.ACT-discover-btn {
+  background: transparent;
+  color: #58595a;
+  border: 2px solid #006e3c;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0px 4px 4px 0px #00000026;
+  font-family: "Poppins", sans-serif;
+}
+
+.ACT-discover-btn:hover {
+  background: #006e3c;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.ACT-discover-btn:active {
+  transform: translateY(0);
+}
+
+/* Remove the old navigation and button container styles */
+.ACT-navigation {
+  display: none;
+}
+
+.ACT-button-container {
+  display: none;
+}
+
+/* Animation triggers */
+.ACT-visible .ACT-card-0 {
+  animation: ACT-fadeInUp 0.8s ease-out 0.4s forwards;
+}
+
+.ACT-visible .ACT-card-1 {
+  animation: ACT-fadeInUp 0.8s ease-out 0.5s forwards;
+}
+
+.ACT-visible .ACT-card-2 {
+  animation: ACT-fadeInUp 0.8s ease-out 0.6s forwards;
+}
+
+.ACT-visible .ACT-card-3 {
+  animation: ACT-fadeInUp 0.8s ease-out 0.7s forwards;
+}
+
+.ACT-visible .ACT-card-4 {
+  animation: ACT-fadeInUp 0.8s ease-out 0.8s forwards;
+}
+
+.ACT-visible .ACT-card-5 {
+  animation: ACT-fadeInUp 0.8s ease-out 0.9s forwards;
+}
+
+@keyframes ACT-slideInDown {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ACT-fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ----------------- Responsive Design ----------------- */
+
+/* Tablet: 3 cards */
+@media (min-width: 766px) and (max-width: 1024px) {
+  .ACT-cards-wrapper {
+    gap: 1rem;
+  }
+  .ACT-container {
+    padding: 0 2.1875rem;
+  }
+   .ACT-similar-others {
+    padding: 4.6875rem 0;
+  }
+
+  .ACT-title {
+    font-size: 2.5rem;
+  }
+
+  .ACT-tour-card {
+    flex: 0 0 calc((100% - 1rem) / 2);
+  }
+
+  .ACT-image-wrapper {
+    height: 180px;
+  }
+
+  .ACT-card-content {
+    padding: 1rem;
+  }
+
+  .ACT-controls-container {
+    gap: 1.5rem;
+  }
+
+  .ACT-nav-arrow{
+    display: none;
+  }
+   .ACT-controls-container {
+    justify-content: center; /* Center the button horizontally */
+  }
+  
+  .ACT-discover-btn {
+    /* optional: ensure the button does not shrink or align weirdly */
+    margin: 0 auto;
+  }
+}
+
+/* Small Tablet: 2 cards */
+@media (max-width: 765px) {
+    .ACT-cards-wrapper {
+    gap: 1rem;
+  }
+  .ACT-container {
+    padding: 0 16px;
+  }
+   .ACT-similar-others {
+    padding: 4.375rem 0;
+  }
+
+  .ACT-title {
+    font-size: 1.875rem;
+  }
+
+  .ACT-tour-card {
+    flex: 0 0 calc((100% - 1rem) / 2);
+  }
+
+  .ACT-image-wrapper {
+    height: 180px;
+  }
+
+  .ACT-card-content {
+    padding: 1rem;
+  }
+
+  .ACT-controls-container {
+    gap: 1.5rem;
+  }
+
+  .ACT-nav-arrow{
+    display: none;
+  }
+   .ACT-controls-container {
+    justify-content: center; /* Center the button horizontally */
+  }
+  
+  .ACT-discover-btn {
+    /* optional: ensure the button does not shrink or align weirdly */
+    margin: 0 auto;
+  }
+}
+
+/* Mobile: 1 card */
+@media (max-width: 480px) {
+ 
+
+
+  .ACT-tour-card {
+    flex: 0 0 calc(100% - 1rem);
+    margin: 0 0.5rem;
+  }
+
+  .ACT-image-wrapper {
+    height: 160px;
+  }
+
+ 
+
+  
+
+  .ACT-duration {
+    font-size: 0.85rem;
+  }
+
+  .ACT-controls-container {
+    gap: 1rem;
+  }
+
+ 
+
+}
+
